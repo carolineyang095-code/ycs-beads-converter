@@ -142,6 +142,26 @@
   .footer-zh{color:#5a4f6a;font-size:11px;}
   .footer-note{margin-top:6px;text-align:center;font-size:11px;color:#7B6A9B;}
 
+  /* ===== Mode maintenance (vue client) ===== */
+  .maint-card{display:none;background:#332847;color:#F5EFE6;border-radius:14px;padding:22px 18px;margin-bottom:1rem;text-align:center;}
+  .maint-card .mt-ico{font-size:28px;margin-bottom:6px;}
+  .maint-card .mt-title{font-size:18px;font-weight:700;margin-bottom:8px;}
+  .maint-card .mt-text{font-size:13px;line-height:1.7;color:#E8E3F0;}
+  .maint-card .mt-zh{display:block;margin-top:6px;color:#b8a8d4;}
+  .maint-card .mt-date{display:inline-block;margin-top:12px;background:#4db8a0;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;}
+  .maint-card a{color:#F5EFE6;font-weight:700;}
+  body.ycs-maint .maint-card{display:block;}
+  body.ycs-maint .modeswitch,
+  body.ycs-maint .date-bar,
+  body.ycs-maint #statusMsg,
+  body.ycs-maint #famNotice,
+  body.ycs-maint #closedBanner,
+  body.ycs-maint #hourlyView,
+  body.ycs-maint #dayView,
+  body.ycs-maint #familyView,
+  body.ycs-maint .legend,
+  body.ycs-maint #bookOverlay{display:none !important;}
+
   @media(max-width:640px){
     .price-cards{display:none;}
     .price-mini{display:block;}
@@ -151,6 +171,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<script>
+  // ===== MODE MAINTENANCE · 维护模式 =====
+  // true  = les clients voient le message "en maintenance", la réservation est masquée
+  // false = la réservation fonctionne normalement
+  // (le mode admin ?admin voit toujours tout)
+  var YCS_MAINTENANCE = true;
+  if (YCS_MAINTENANCE && !new URLSearchParams(location.search).has('admin')) {
+    document.body.classList.add('ycs-maint');
+  }
+</script>
 
 <div class="topbar">
   <div>
@@ -160,6 +190,21 @@
   <div style="text-align:right;">
     <div class="paris-time" id="pt">--:--:--</div>
     <div class="mode-tag" id="modeTag">Vue client · 客户视图</div>
+  </div>
+</div>
+
+<div class="maint-card" id="maintCard">
+  <div class="mt-ico">🛠️</div>
+  <div class="mt-title">Atelier en maintenance · 工作室维护中</div>
+  <div class="mt-text">
+    L'atelier fait une petite pause et les réservations sont fermées pour le moment.
+    Merci de votre patience, on se retrouve très vite autour des perles !
+    <span class="mt-zh">工作室暂时休息，目前暂停预约。感谢耐心等待，我们很快再见！</span>
+  </div>
+  <div class="mt-date">Réouverture mi-décembre · 12 月中旬恢复开放</div>
+  <div class="mt-text" style="margin-top:12px;">
+    La boutique en ligne reste ouverte · 网店照常营业 :
+    <a href="https://yayascreativestudio.com" target="_blank" rel="noopener">yayascreativestudio.com</a>
   </div>
 </div>
 
