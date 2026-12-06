@@ -14,6 +14,19 @@
   .mode-tag{font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;background:#E8E3F0;color:#7B6A9B;}
   .mode-tag.admin{background:#332847;color:#F5EFE6;}
 
+  /* sélecteur de langue · 语言切换 · language switch */
+  .topbar-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto;}
+  .topbar-clock{text-align:right;}
+  .lang-switch{display:inline-flex;background:#fff;border:1px solid #E8E3F0;border-radius:999px;padding:3px;gap:2px;}
+  .lang-switch button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-family:'Dosis',sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;color:#8a8296;cursor:pointer;white-space:nowrap;line-height:1.2;}
+  .lang-switch button[data-lang="zh"]{letter-spacing:.04em;}
+  .lang-switch button.active{background:#332847;color:#fff;}
+  @media(max-width:480px){
+    .topbar-right{order:-1;width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:center;}
+    .topbar-clock{text-align:left;}
+    .lang-switch button{padding:5px 8px;font-size:10px;letter-spacing:.05em;}
+  }
+
   /* mode switch: hourly vs full day */
   .modeswitch{display:flex;gap:8px;margin-bottom:1rem;}
   .modeswitch button{flex:1;padding:10px 8px;border:1px solid #E8E3F0;border-radius:10px;background:#fff;font-family:'Dosis',sans-serif;font-size:13px;font-weight:600;color:#5a4f6a;cursor:pointer;transition:all .15s;}
@@ -184,74 +197,72 @@
 
 <div class="topbar">
   <div>
-    <h1>Réservation atelier</h1>
-    <p class="subtitle">Yaya's Creative Studio · 拼豆工作台预约</p>
+    <h1 data-i18n="h1">Réservation atelier</h1>
+    <p class="subtitle" data-i18n="subtitle">Yaya's Creative Studio</p>
   </div>
-  <div style="text-align:right;">
-    <div class="paris-time" id="pt">--:--:--</div>
-    <div class="mode-tag" id="modeTag">Vue client · 客户视图</div>
+  <div class="topbar-right">
+    <div class="lang-switch" role="group" aria-label="Langue · 语言 · Language">
+      <button type="button" data-lang="fr" onclick="setLang('fr')">FRANÇAIS</button>
+      <button type="button" data-lang="zh" onclick="setLang('zh')">简体中文</button>
+      <button type="button" data-lang="en" onclick="setLang('en')">ENGLISH</button>
+    </div>
+    <div class="topbar-clock">
+      <div class="paris-time" id="pt">--:--:--</div>
+      <div class="mode-tag" id="modeTag" data-i18n="mode_client">Vue client</div>
+    </div>
   </div>
 </div>
 
 <div class="maint-card" id="maintCard">
   <div class="mt-ico">🛠️</div>
-  <div class="mt-title">Atelier en maintenance · 工作室维护中</div>
-  <div class="mt-text">
-    L'atelier fait une petite pause et les réservations sont fermées pour le moment.
-    Merci de votre patience, on se retrouve très vite autour des perles !
-    <span class="mt-zh">工作室暂时休息，目前暂停预约。感谢耐心等待，我们很快再见！</span>
-  </div>
-  <div class="mt-date">Réouverture mi-décembre · 12 月中旬恢复开放</div>
+  <div class="mt-title" data-i18n="maint_title">Atelier en maintenance</div>
+  <div class="mt-text" data-i18n="maint_text">L'atelier fait une petite pause et les réservations sont fermées pour le moment. Merci de votre patience, on se retrouve très vite autour des perles !</div>
+  <div class="mt-date" data-i18n="maint_date">Réouverture mi-décembre</div>
   <div class="mt-text" style="margin-top:12px;">
-    La boutique en ligne reste ouverte · 网店照常营业 :
+    <span data-i18n="maint_shop">La boutique en ligne reste ouverte :</span>
     <a href="https://yayascreativestudio.com" target="_blank" rel="noopener">yayascreativestudio.com</a>
   </div>
 </div>
 
 <div class="studio-info">
-  <div class="info-title">NOUS RENDRE VISITE · 来工作室</div>
+  <div class="info-title" data-i18n="visit_title">NOUS RENDRE VISITE</div>
   <div class="info-line">
-    <strong>📍 Adresse · 地址</strong> <a href="https://www.google.com/maps/search/?api=1&query=10+Rue+Francisco+Ferrer+93170+Bagnolet" target="_blank" rel="noopener">10 Rue Francisco Ferrer, 93170 Bagnolet</a><span class="info-sep">·</span><strong>🚇 Métro · 地铁</strong> <a href="https://www.google.com/maps/search/?api=1&query=Gallieni+M%C3%A9tro+Bagnolet" target="_blank" rel="noopener">Gallieni (ligne 3) · 10 min à pied · 步行 10 分钟</a>
+    <strong>📍 <span data-i18n="addr_label">Adresse</span></strong> <a href="https://www.google.com/maps/search/?api=1&query=10+Rue+Francisco+Ferrer+93170+Bagnolet" target="_blank" rel="noopener">10 Rue Francisco Ferrer, 93170 Bagnolet</a><span class="info-sep">·</span><strong>🚇 <span data-i18n="metro_label">Métro</span></strong> <a href="https://www.google.com/maps/search/?api=1&query=Gallieni+M%C3%A9tro+Bagnolet" target="_blank" rel="noopener" data-i18n="metro_link">Gallieni (ligne 3) · 10 min à pied</a>
   </div>
-  <div class="info-line"><strong>🕐 Horaires · 营业时间</strong> Du mercredi au dimanche · 12h30 – 19h30 · 周三至周日</div>
-  <div class="info-title" style="margin-top:8px;">TARIFS · 收费方式</div>
+  <div class="info-line"><strong>🕐 <span data-i18n="hours_label">Horaires</span></strong> <span data-i18n="hours_value">Du mercredi au dimanche · 12h30 – 19h30</span></div>
+  <div class="info-title" style="margin-top:8px;" data-i18n="prices_title">TARIFS</div>
   <ul class="price-mini">
-    <li>☀️ <strong>Pass Journée · 一整天 : 35 €</strong></li>
-    <li>🕐 <strong>À l'heure · 按小时 : 8,90 €</strong> la 1ʳᵉ heure, puis 5 € / 30 min</li>
-    <li><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> <strong>Parent-enfant · 亲子 : 15 €</strong> par enfant (2 h)</li>
+    <li>☀️ <strong data-i18n="price_day">Pass Journée : 35 €</strong></li>
+    <li>🕐 <strong data-i18n="price_hour">À l'heure : 8,90 €</strong><span data-i18n="price_hour_mini"> la 1ʳᵉ heure, puis 5 € / 30 min</span></li>
+    <li><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> <strong data-i18n="price_family">Parent-enfant : 15 €</strong><span data-i18n="price_family_mini"> par enfant (2 h)</span></li>
   </ul>
   <div class="price-cards">
     <div class="price-card">
-      <strong>☀️ Pass Journée · 一整天 : 35 €</strong>
-      Perles à repasser, journée sans limite de temps ni de plaques. Matériel inclus.<br>
-      <span class="footer-zh">拼豆全天不限时长、不限拼豆板，材料全含。</span>
+      <strong>☀️ <span data-i18n="price_day">Pass Journée : 35 €</span></strong>
+      <span data-i18n="price_day_desc">Perles à repasser, journée sans limite de temps ni de plaques. Matériel inclus.</span>
     </div>
     <div class="price-card">
-      <strong>🕐 À l'heure · 按小时 : 8,90 €</strong>
-      1<sup>ʳᵉ</sup> heure 8,90 €, puis 5 € / 30 min.<br>
-      <span class="footer-zh">第 1 小时 8,90 €，之后每半小时 +5 €。</span>
+      <strong>🕐 <span data-i18n="price_hour">À l'heure : 8,90 €</span></strong>
+      <span data-i18n-html="price_hour_desc">1<sup>ʳᵉ</sup> heure 8,90 €, puis 5 € / 30 min.</span>
     </div>
     <div class="price-card">
-      <strong><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> Atelier parent-enfant · 亲子时段 : 15 € par enfant</strong>
-      2 h de perles à repasser. Le parent accompagne gratuitement. Dépassement : 7,50 € par heure et par enfant.<br>
-      <span class="footer-zh">拼豆 2 小时，每个孩子 15 €，家长陪同免费。超时每个孩子每小时 7,50 €。</span>
+      <strong><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> <span data-i18n="price_family_card">Atelier parent-enfant : 15 € par enfant</span></strong>
+      <span data-i18n="price_family_desc">2 h de perles à repasser. Le parent accompagne gratuitement. Dépassement : 7,50 € par heure et par enfant.</span>
     </div>
   </div>
-  <p class="footer-note">
-    Thermocollage offert pour toutes vos créations. Accessoires en supplément. · 所有作品烫画免费，配件另计。
-  </p>
+  <p class="footer-note" data-i18n="footer_note">Thermocollage offert pour toutes vos créations. Accessoires en supplément.</p>
 </div>
 
 <!-- Hourly vs Full-day switch -->
 <div class="modeswitch">
   <button id="tabHourly" class="active" onclick="setBookMode('hourly')">
-    <span class="em">🕐</span><span class="lb-fr">À l'heure</span><span class="lb-sep"> · </span><span class="lb-zh">按小时</span>
+    <span class="em">🕐</span><span class="lb" data-i18n="tab_hourly">À l'heure</span>
   </button>
   <button id="tabDay" onclick="setBookMode('day')">
-    <span class="em">☀️</span><span class="lb-fr">Journée</span><span class="lb-sep"> · </span><span class="lb-zh">一整天</span>
+    <span class="em">☀️</span><span class="lb" data-i18n="tab_day">Journée</span>
   </button>
   <button id="tabFamily" onclick="setBookMode('family')">
-    <span class="em" id="tabFamilyIcon"></span><span class="lb-fr">Parent-enfant</span><span class="lb-sep"> · </span><span class="lb-zh">亲子</span>
+    <span class="em" id="tabFamilyIcon"></span><span class="lb" data-i18n="tab_family">Parent-enfant</span>
   </button>
 </div>
 
@@ -266,8 +277,8 @@
 <div class="fam-notice" id="famNotice"></div>
 
 <div id="closedBanner" style="display:none;background:#fbeef4;border:1px solid #f0d4e2;border-radius:12px;padding:14px 16px;margin-bottom:1rem;text-align:center;">
-  <div style="font-size:14px;font-weight:700;color:#c47a9a;">Atelier fermé · 工作室关店</div>
-  <div style="font-size:12px;color:#5a4f6a;margin-top:4px;">Nous sommes fermés le lundi et le mardi. Choisissez un autre jour. · 周一、周二关店，请选择其他日期。</div>
+  <div style="font-size:14px;font-weight:700;color:#c47a9a;" data-i18n="closed_title">Atelier fermé</div>
+  <div style="font-size:12px;color:#5a4f6a;margin-top:4px;" data-i18n="closed_text">Nous sommes fermés le lundi et le mardi. Choisissez un autre jour.</div>
 </div>
 
 <!-- Hourly view -->
@@ -288,73 +299,67 @@
 <!-- Parent-enfant view -->
 <div id="familyView" style="display:none;">
   <div class="card">
-    <h2>Atelier parent-enfant · 亲子时段</h2>
-    <p class="fam-intro">1 adulte et 1, 2 ou 3 enfants, 2 heures de perles à repasser. Chaque personne a son propre poste, attribué automatiquement.<br>
-    <span class="zh">1 位家长 + 1 到 3 个孩子，拼豆 2 小时。每人一个工位，系统自动安排。</span></p>
+    <h2 data-i18n="fam_h2">Atelier parent-enfant</h2>
+    <p class="fam-intro" data-i18n="fam_intro">1 adulte et 1, 2 ou 3 enfants, 2 heures de perles à repasser. Chaque personne a son propre poste, attribué automatiquement.</p>
 
-    <div class="fam-step">1. Combien d'enfants ? · 几个孩子？</div>
+    <div class="fam-step" data-i18n="fam_step1">1. Combien d'enfants ?</div>
     <div class="opt-grid" id="famKids"></div>
 
-    <div class="fam-step">2. Heure de début · 开始时间</div>
+    <div class="fam-step" data-i18n="fam_step2">2. Heure de début</div>
     <div class="time-grid" id="famTimes"></div>
     <div class="fam-hint" id="famHint"></div>
 
-    <div class="fam-step">3. Activité · 手工类型</div>
-    <span class="fam-chip"><svg viewBox="0 0 64 64" width="16" height="16" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg>Perles à repasser · 拼豆</span>
+    <div class="fam-step" data-i18n="fam_step3">3. Activité</div>
+    <span class="fam-chip"><svg viewBox="0 0 64 64" width="16" height="16" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg><span data-i18n="fam_chip">Perles à repasser</span></span>
 
-    <div class="fam-step">Tarif · 收费</div>
-    <div class="fam-price">15 € par enfant pour 2 h. Dépassement : +7,50 € par heure et par enfant, ou +3,75 € par demi-heure. Le parent accompagne gratuitement ; s'il crée aussi, tarif adulte 10 € / h sur place.<br>
-    <span class="zh">每个孩子 2 小时 15 €。超时每个孩子每小时 +7,50 €，每半小时 +3,75 €。家长陪同免费；家长也一起做的话，现场按成人 10 €/小时收费。</span></div>
+    <div class="fam-step" data-i18n="fam_price_title">Tarif</div>
+    <div class="fam-price" data-i18n="fam_price">15 € par enfant pour 2 h. Dépassement : +7,50 € par heure et par enfant, ou +3,75 € par demi-heure. Le parent accompagne gratuitement ; s'il crée aussi, tarif adulte 10 € / h sur place.</div>
 
     <div class="fam-total" id="famTotal" style="display:none;"></div>
-    <input type="text" id="famClient" placeholder="Nom du client · 客户名" style="display:none;width:100%;margin-top:12px;padding:8px 10px;border:1px solid #E8E3F0;border-radius:8px;font-family:'Dosis',sans-serif;font-size:13px;color:#332847;background:#F5EFE6;">
-    <button class="abtn primary fam-go" id="famGo" onclick="famGo()" disabled>Payer l'acompte 8,90 € · 支付预约金 →</button>
+    <input type="text" id="famClient" placeholder="Nom du client" data-i18n-placeholder="client_placeholder" style="display:none;width:100%;margin-top:12px;padding:8px 10px;border:1px solid #E8E3F0;border-radius:8px;font-family:'Dosis',sans-serif;font-size:13px;color:#332847;background:#F5EFE6;">
+    <button class="abtn primary fam-go" id="famGo" onclick="famGo()" disabled>Payer l'acompte 8,90 € →</button>
   </div>
 </div>
 
 <div class="legend">
-  <span><i class="sw" style="background:#e1f5ee;border:1px solid #b6e3d5;"></i>Libre · 可约</span>
-  <span><i class="sw" style="background:#f3f0f9;border:1px solid #ddd2e6;"></i>Réservé · 已订</span>
-  <span><i class="sw" style="background:#332847;"></i>En cours · 进行中</span>
-  <span><i class="sw" style="background:#fbeef4;border:1px solid #f0d4e2;"></i>À confirmer · 待确认</span>
+  <span><i class="sw" style="background:#e1f5ee;border:1px solid #b6e3d5;"></i><span data-i18n="legend_free">Libre</span></span>
+  <span><i class="sw" style="background:#f3f0f9;border:1px solid #ddd2e6;"></i><span data-i18n="legend_booked">Réservé</span></span>
+  <span><i class="sw" style="background:#332847;"></i><span data-i18n="legend_live">En cours</span></span>
+  <span><i class="sw" style="background:#fbeef4;border:1px solid #f0d4e2;"></i><span data-i18n="legend_pending">À confirmer</span></span>
   <span id="legendFamily"></span>
 </div>
 
 <!-- ADMIN-ONLY: live status panel -->
 <div class="card" id="livePanel" style="display:none;">
-  <h2>État en direct · 实时占用（来自 Timer）</h2>
+  <h2 data-i18n="live_h2">État en direct</h2>
   <div class="live-grid" id="liveGrid"></div>
-  <div class="hint">这些状态由 Session Timer 自动更新：在 Timer 上 Start 一个工位，这里就会亮起「进行中」。</div>
+  <div class="hint" data-i18n="live_hint">Ces statuts sont mis à jour automatiquement par le Session Timer : lancez un poste avec Start dans le Timer, il s'affiche ici « En cours ».</div>
   <div class="admin-actions">
-    <a class="abtn teal" href="../timer/" target="_blank">Ouvrir le Timer · 打开 Timer →</a>
-    <a class="abtn primary" href="cartes.html">Cartes de fidélité · 印章卡 →</a>
-    <button class="abtn" onclick="loadAll()">Rafraîchir · 刷新</button>
+    <a class="abtn teal" href="../timer/" target="_blank" data-i18n="btn_timer">Ouvrir le Timer →</a>
+    <a class="abtn primary" href="cartes.html" data-i18n="btn_cards">Cartes de fidélité →</a>
+    <button class="abtn" onclick="loadAll()" data-i18n="btn_refresh">Rafraîchir</button>
   </div>
 </div>
 
 <!-- Booking modal (viewer) -->
 <div class="overlay" id="bookOverlay">
   <div class="modal">
-    <h3 id="bookTitle">Réserver ce créneau · 预约</h3>
+    <h3 id="bookTitle" data-i18n="book_title">Réserver ce créneau</h3>
     <p id="bookDesc"></p>
-    <p style="color:#7B6A9B;font-weight:600;">Acompte de réservation : 8,90 € · 预约金 8,90 €<br>Le reste se règle sur place. · 余款到店支付。</p>
-    <p style="margin:14px 0 6px;color:#332847;font-weight:600;">
-      Que venez-vous faire ? · 今天来做什么？
-    </p>
+    <p style="color:#7B6A9B;font-weight:600;"><span data-i18n="deposit">Acompte de réservation : 8,90 €</span><br><span data-i18n="rest_onsite">Le reste se règle sur place.</span></p>
+    <p style="margin:14px 0 6px;color:#332847;font-weight:600;" data-i18n="act_question">Que venez-vous faire ?</p>
     <div class="modeswitch" style="margin-bottom:6px;">
       <button id="actBeads" onclick="setActivite('beads')">
-        <svg viewBox="0 0 64 64" width="22" height="22" fill="none" style="display:block;margin:0 auto 2px;" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg>Perles · 拼豆
+        <svg viewBox="0 0 64 64" width="22" height="22" fill="none" style="display:block;margin:0 auto 2px;" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg><span data-i18n="act_beads">Perles</span>
       </button>
       <button id="actFelt" onclick="setActivite('felting')">
-        <svg viewBox="0 0 64 64" width="22" height="22" fill="none" style="display:block;margin:0 auto 2px;" aria-hidden="true"><ellipse cx="27" cy="42" rx="20" ry="14" stroke="currentColor" stroke-width="4.5"/><line x1="52" y1="10" x2="35" y2="32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="54" cy="8" r="4" fill="currentColor"/></svg>Laine · 羊毛毡
+        <svg viewBox="0 0 64 64" width="22" height="22" fill="none" style="display:block;margin:0 auto 2px;" aria-hidden="true"><ellipse cx="27" cy="42" rx="20" ry="14" stroke="currentColor" stroke-width="4.5"/><line x1="52" y1="10" x2="35" y2="32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="54" cy="8" r="4" fill="currentColor"/></svg><span data-i18n="act_felt">Laine</span>
       </button>
     </div>
-    <p id="actError" style="display:none;margin:8px 0 0;color:#c47a9a;font-weight:600;font-size:14px;">
-      Choisissez une activité · 请先选择手工类型
-    </p>
+    <p id="actError" style="display:none;margin:8px 0 0;color:#c47a9a;font-weight:600;font-size:14px;" data-i18n="act_error">Choisissez une activité</p>
     <div class="modal-row">
-      <button class="abtn" onclick="closeBook()">Annuler · 取消</button>
-      <button class="abtn primary" onclick="goPay()">Payer l'acompte · 支付预约金 →</button>
+      <button class="abtn" onclick="closeBook()" data-i18n="btn_cancel">Annuler</button>
+      <button class="abtn primary" onclick="goPay()" data-i18n="btn_pay">Payer l'acompte →</button>
     </div>
   </div>
 </div>
@@ -362,16 +367,16 @@
 <!-- Admin confirm modal -->
 <div class="overlay" id="adminOverlay">
   <div class="modal">
-    <h3 id="adminTitle">Confirmer une réservation · 确认预约</h3>
+    <h3 id="adminTitle" data-i18n="admin_title">Confirmer une réservation</h3>
     <p id="adminDesc"></p>
-    <input type="text" id="adminClient" placeholder="Nom du client · 客户名">
+    <input type="text" id="adminClient" placeholder="Nom du client" data-i18n-placeholder="client_placeholder">
     <select id="adminType">
-      <option value="hourly">À l'heure · 按小时 (1h + 1h tampon)</option>
-      <option value="journee">Journée entière · 全天 (12h30–19h30)</option>
+      <option value="hourly" data-i18n="opt_hourly">À l'heure (1h + 1h tampon)</option>
+      <option value="journee" data-i18n="opt_day">Journée entière (12h30–19h30)</option>
     </select>
     <div class="modal-row">
-      <button class="abtn" onclick="closeAdmin()">Annuler · 取消</button>
-      <button class="abtn primary" onclick="saveReservation()">Enregistrer · 保存</button>
+      <button class="abtn" onclick="closeAdmin()" data-i18n="btn_cancel">Annuler</button>
+      <button class="abtn primary" onclick="saveReservation()" data-i18n="btn_save">Enregistrer</button>
     </div>
     <div id="adminExisting" style="margin-top:10px;"></div>
   </div>
@@ -380,16 +385,482 @@
 <!-- Admin family modal -->
 <div class="overlay" id="famOverlay">
   <div class="modal">
-    <h3 id="famTitle">Parent-enfant · 亲子</h3>
+    <h3 id="famTitle" data-i18n="family">Parent-enfant</h3>
     <p id="famDesc"></p>
     <div id="famMembers"></div>
     <div class="modal-row" style="margin-top:10px;">
-      <button class="abtn" onclick="closeFam()">Fermer · 关闭</button>
+      <button class="abtn" onclick="closeFam()" data-i18n="btn_close">Fermer</button>
     </div>
-    <button class="abtn" style="width:100%;margin-top:10px;color:#c47a9a;border-color:#f0d4e2;" onclick="releaseFamily()">Libérer toute la famille · 整组释放</button>
+    <button class="abtn" style="width:100%;margin-top:10px;color:#c47a9a;border-color:#f0d4e2;" onclick="releaseFamily()" data-i18n="btn_release_family">Libérer toute la famille</button>
   </div>
 </div>
 
+<script>
+// ===== LANGUE · 语言 · LANGUAGE =====
+// Dictionnaire des textes affichés. Une clé = une phrase, en 3 langues.
+// {p}, {date}, {time}… sont remplacés par la valeur au moment de l'affichage.
+const I18N = {
+  fr: {
+    page_title: "Réservation atelier · Yaya's Creative Studio",
+    h1: "Réservation atelier",
+    subtitle: "Yaya's Creative Studio",
+    mode_client: "Vue client",
+    mode_admin: "Admin",
+    maint_title: "Atelier en maintenance",
+    maint_text: "L'atelier fait une petite pause et les réservations sont fermées pour le moment. Merci de votre patience, on se retrouve très vite autour des perles !",
+    maint_date: "Réouverture mi-décembre",
+    maint_shop: "La boutique en ligne reste ouverte :",
+    visit_title: "NOUS RENDRE VISITE",
+    addr_label: "Adresse",
+    metro_label: "Métro",
+    metro_link: "Gallieni (ligne 3) · 10 min à pied",
+    hours_label: "Horaires",
+    hours_value: "Du mercredi au dimanche · 12h30 – 19h30",
+    prices_title: "TARIFS",
+    price_day: "Pass Journée : 35 €",
+    price_hour: "À l'heure : 8,90 €",
+    price_hour_mini: " la 1ʳᵉ heure, puis 5 € / 30 min",
+    price_family: "Parent-enfant : 15 €",
+    price_family_mini: " par enfant (2 h)",
+    price_day_desc: "Perles à repasser, journée sans limite de temps ni de plaques. Matériel inclus.",
+    price_hour_desc: "1<sup>ʳᵉ</sup> heure 8,90 €, puis 5 € / 30 min.",
+    price_family_card: "Atelier parent-enfant : 15 € par enfant",
+    price_family_desc: "2 h de perles à repasser. Le parent accompagne gratuitement. Dépassement : 7,50 € par heure et par enfant.",
+    footer_note: "Thermocollage offert pour toutes vos créations. Accessoires en supplément.",
+    tab_hourly: "À l'heure",
+    tab_day: "Journée",
+    tab_family: "Parent-enfant",
+    closed_title: "Atelier fermé",
+    closed_text: "Nous sommes fermés le lundi et le mardi. Choisissez un autre jour.",
+    fam_h2: "Atelier parent-enfant",
+    fam_intro: "1 adulte et 1, 2 ou 3 enfants, 2 heures de perles à repasser. Chaque personne a son propre poste, attribué automatiquement.",
+    fam_step1: "1. Combien d'enfants ?",
+    fam_step2: "2. Heure de début",
+    fam_step3: "3. Activité",
+    fam_chip: "Perles à repasser",
+    fam_price_title: "Tarif",
+    fam_price: "15 € par enfant pour 2 h. Dépassement : +7,50 € par heure et par enfant, ou +3,75 € par demi-heure. Le parent accompagne gratuitement ; s'il crée aussi, tarif adulte 10 € / h sur place.",
+    client_placeholder: "Nom du client",
+    fam_go: "Payer l'acompte 8,90 € →",
+    fam_go_admin: "Ajouter la réservation parent-enfant",
+    legend_free: "Libre",
+    legend_booked: "Réservé",
+    legend_live: "En cours",
+    legend_pending: "À confirmer",
+    family: "Parent-enfant",
+    live_h2: "État en direct",
+    live_hint: "Ces statuts sont mis à jour automatiquement par le Session Timer : lancez un poste avec Start dans le Timer, il s'affiche ici « En cours ».",
+    btn_timer: "Ouvrir le Timer →",
+    btn_cards: "Cartes de fidélité →",
+    btn_refresh: "Rafraîchir",
+    book_title: "Réserver ce créneau",
+    deposit: "Acompte de réservation : 8,90 €",
+    rest_onsite: "Le reste se règle sur place.",
+    act_question: "Que venez-vous faire ?",
+    act_beads: "Perles",
+    act_felt: "Laine",
+    act_error: "Choisissez une activité",
+    btn_cancel: "Annuler",
+    btn_pay: "Payer l'acompte →",
+    admin_title: "Confirmer une réservation",
+    opt_hourly: "À l'heure (1h + 1h tampon)",
+    opt_day: "Journée entière (12h30–19h30)",
+    btn_save: "Enregistrer",
+    btn_close: "Fermer",
+    btn_release_family: "Libérer toute la famille",
+    // --- textes générés en JS ---
+    admin_pw_prompt: "Mot de passe admin",
+    admin_pw_wrong: "Mot de passe incorrect",
+    admin_conn_error: "Erreur de connexion",
+    st_load_error: "Erreur de chargement",
+    poste: "Poste {p}",
+    live_busy: "● En cours",
+    live_free: "○ Libre",
+    sum_hourly: "{n} créneaux libres",
+    sum_day: "{n} postes libres",
+    sum_family: "{n} horaires possibles",
+    cell_live: "En cours",
+    cell_occupied: "Occupé",
+    cell_occupied_admin: "occupé",
+    role_parent: "Parent",
+    role_child: "Enfant",
+    fam_label: "Famille {n}",
+    cell_pending: "À confirmer",
+    cell_day: "Journée",
+    cell_day_sub: "journée",
+    cell_booked: "Réservé",
+    cell_buffer: "Tampon",
+    cell_unavailable: "Indisponible",
+    cell_free: "Libre",
+    day_taken: "Journée réservée",
+    day_busy: "Occupé ce jour",
+    day_free: "Libre toute la journée",
+    fam_notice_item: "Créneau parent-enfant {range}",
+    fam_notice: "{items}",
+    list_sep: " ; ",
+    fam_range: "{a} à {b}",
+    fam_people_one: "1 adulte + {n} enfant",
+    fam_people_many: "1 adulte + {n} enfants",
+    fam_hint_none: "Plus de créneau parent-enfant ce jour.",
+    fam_hint_kids: "Choisissez d'abord le nombre d'enfants.",
+    fam_when: " · {date}, {range}",
+    fam_remaining: "Reste à régler sur place : {amount} (hors dépassement)",
+    st_slot_gone: "Ce créneau n'est plus disponible",
+    st_after_pay: "Après le paiement, votre créneau sera confirmé par Yaya.",
+    book_title_day: "Poste {p} · Journée entière",
+    book_desc_day: "Le {date}, de 12h30 à 19h30.",
+    book_title_hour: "Poste {p} · {time}",
+    book_desc_hour: "Le {date}, à partir de {time}.",
+    admin_title_cell: "Poste {p} · {time} · {date}",
+    admin_title_day: "Poste {p} · Journée · {date}",
+    admin_desc_edit: "Modifier ou libérer ce créneau.",
+    admin_desc_add: "Ajouter une réservation confirmée.",
+    admin_desc_edit_day: "Modifier ou libérer.",
+    admin_desc_add_day: "Ajouter une réservation journée.",
+    btn_release_slot: "Libérer ce créneau",
+    btn_release: "Libérer",
+    admin_fam_desc: "{date}, {range} (tampon jusqu'à {end}) · {people}",
+    admin_fam_client: "Client :",
+    admin_fam_rest: "Reste sur place : {amount}",
+    confirm_release_family: "Libérer toute la famille ?",
+    confirm_release_slot: "Libérer ce créneau ?",
+    st_release_fail: "Échec",
+    st_fam_released: "Famille libérée",
+    st_saving: "Enregistrement…",
+    st_save_fail: "Échec",
+    st_fam_conflict: "Pas assez de postes libres (libres : {free} ; il en faut {needed})",
+    none: "aucun",
+    st_refused: "Refusé ({reason})",
+    st_fam_added: "Famille ajoutée (postes {postes})",
+    st_use_release_family: "Réservation parent-enfant : utilisez « Libérer toute la famille »",
+    st_saved: "Enregistré",
+    st_released: "Créneau libéré",
+    st_past: "Impossible de réserver dans le passé"
+  },
+  zh: {
+    page_title: "拼豆工作台预约 · Yaya's Creative Studio",
+    h1: "拼豆工作台预约",
+    subtitle: "Yaya's Creative Studio",
+    mode_client: "客户视图",
+    mode_admin: "管理员",
+    maint_title: "工作室维护中",
+    maint_text: "工作室暂时休息，目前暂停预约。感谢耐心等待，我们很快再见！",
+    maint_date: "12 月中旬恢复开放",
+    maint_shop: "网店照常营业：",
+    visit_title: "来工作室",
+    addr_label: "地址",
+    metro_label: "地铁",
+    metro_link: "Gallieni（3 号线）· 步行 10 分钟",
+    hours_label: "营业时间",
+    hours_value: "周三至周日 · 12h30 – 19h30",
+    prices_title: "收费方式",
+    price_day: "一整天：35 €",
+    price_hour: "按小时：8,90 €",
+    price_hour_mini: "（第 1 小时），之后每半小时 +5 €",
+    price_family: "亲子：15 €",
+    price_family_mini: " / 每个孩子（2 小时）",
+    price_day_desc: "拼豆全天不限时长、不限拼豆板，材料全含。",
+    price_hour_desc: "第 1 小时 8,90 €，之后每半小时 +5 €。",
+    price_family_card: "亲子时段：每个孩子 15 €",
+    price_family_desc: "拼豆 2 小时，每个孩子 15 €，家长陪同免费。超时每个孩子每小时 7,50 €。",
+    footer_note: "所有作品烫画免费，配件另计。",
+    tab_hourly: "按小时",
+    tab_day: "一整天",
+    tab_family: "亲子",
+    closed_title: "工作室关店",
+    closed_text: "周一、周二关店，请选择其他日期。",
+    fam_h2: "亲子时段",
+    fam_intro: "1 位家长 + 1 到 3 个孩子，拼豆 2 小时。每人一个工位，系统自动安排。",
+    fam_step1: "1. 几个孩子？",
+    fam_step2: "2. 开始时间",
+    fam_step3: "3. 手工类型",
+    fam_chip: "拼豆",
+    fam_price_title: "收费",
+    fam_price: "每个孩子 2 小时 15 €。超时每个孩子每小时 +7,50 €，每半小时 +3,75 €。家长陪同免费；家长也一起做的话，现场按成人 10 €/小时收费。",
+    client_placeholder: "客户名",
+    fam_go: "支付预约金 →",
+    fam_go_admin: "添加亲子预约",
+    legend_free: "可约",
+    legend_booked: "已订",
+    legend_live: "进行中",
+    legend_pending: "待确认",
+    family: "亲子",
+    live_h2: "实时占用（来自 Timer）",
+    live_hint: "这些状态由 Session Timer 自动更新：在 Timer 上 Start 一个工位，这里就会亮起「进行中」。",
+    btn_timer: "打开 Timer →",
+    btn_cards: "印章卡 →",
+    btn_refresh: "刷新",
+    book_title: "预约",
+    deposit: "预约金 8,90 €",
+    rest_onsite: "余款到店支付。",
+    act_question: "今天来做什么？",
+    act_beads: "拼豆",
+    act_felt: "羊毛毡",
+    act_error: "请先选择手工类型",
+    btn_cancel: "取消",
+    btn_pay: "支付预约金 →",
+    admin_title: "确认预约",
+    opt_hourly: "按小时 (1h + 1h 缓冲)",
+    opt_day: "全天 (12h30–19h30)",
+    btn_save: "保存",
+    btn_close: "关闭",
+    btn_release_family: "整组释放",
+    admin_pw_prompt: "管理员密码",
+    admin_pw_wrong: "密码错误",
+    admin_conn_error: "连接失败",
+    st_load_error: "加载失败",
+    poste: "工作台{p}",
+    live_busy: "● 进行中",
+    live_free: "○ 空闲",
+    sum_hourly: "{n} 个可约",
+    sum_day: "{n} 个工位可约",
+    sum_family: "{n} 个可选时段",
+    cell_live: "进行中",
+    cell_occupied: "使用中",
+    cell_occupied_admin: "使用中",
+    role_parent: "家长",
+    role_child: "孩子",
+    fam_label: "家庭 {n}",
+    cell_pending: "待确认",
+    cell_day: "全天",
+    cell_day_sub: "全天",
+    cell_booked: "已订",
+    cell_buffer: "缓冲",
+    cell_unavailable: "不可约",
+    cell_free: "可约",
+    day_taken: "全天已订",
+    day_busy: "当天已占",
+    day_free: "全天可约",
+    fam_notice_item: "{range}",
+    fam_notice: "当天有亲子时段：{items}",
+    list_sep: "、",
+    fam_range: "{a} 至 {b}",
+    fam_people_one: "1 位家长 + {n} 个孩子",
+    fam_people_many: "1 位家长 + {n} 个孩子",
+    fam_hint_none: "当天没有可约的亲子时段。",
+    fam_hint_kids: "请先选择孩子人数。",
+    fam_when: " · {date}，{range}",
+    fam_remaining: "到店需付 {amount}（不含超时）",
+    st_slot_gone: "该时段已不可约",
+    st_after_pay: "付款后由 Yaya 确认",
+    book_title_day: "工作台{p} · 全天",
+    book_desc_day: "{date}，12h30 至 19h30。",
+    book_title_hour: "工作台{p} · {time}",
+    book_desc_hour: "{date}，{time} 起。",
+    admin_title_cell: "工作台{p} · {time} · {date}",
+    admin_title_day: "工作台{p} · 全天 · {date}",
+    admin_desc_edit: "修改或释放此时段。",
+    admin_desc_add: "添加已确认预约。",
+    admin_desc_edit_day: "修改或释放。",
+    admin_desc_add_day: "添加全天预约。",
+    btn_release_slot: "释放此时段",
+    btn_release: "释放",
+    admin_fam_desc: "{date}，{range}（缓冲至 {end}）· {people}",
+    admin_fam_client: "客户：",
+    admin_fam_rest: "到店需付：{amount}",
+    confirm_release_family: "确定整组释放？",
+    confirm_release_slot: "确定释放此时段？",
+    st_release_fail: "释放失败",
+    st_fam_released: "已整组释放",
+    st_saving: "保存中",
+    st_save_fail: "保存失败",
+    st_fam_conflict: "工位不够（空闲：{free}；需要 {needed} 个）",
+    none: "无",
+    st_refused: "被拒绝（{reason}）",
+    st_fam_added: "已添加亲子预约（工作台 {postes}）",
+    st_use_release_family: "亲子预约请整组释放",
+    st_saved: "已保存",
+    st_released: "已释放",
+    st_past: "不能预约过去的日期"
+  },
+  en: {
+    page_title: "Studio booking · Yaya's Creative Studio",
+    h1: "Studio booking",
+    subtitle: "Yaya's Creative Studio",
+    mode_client: "Client view",
+    mode_admin: "Admin",
+    maint_title: "Studio under maintenance",
+    maint_text: "The studio is taking a short break and bookings are closed for now. Thank you for your patience, see you back at the bead table very soon!",
+    maint_date: "Reopening mid-December",
+    maint_shop: "Our online shop is still open:",
+    visit_title: "VISIT US",
+    addr_label: "Address",
+    metro_label: "Metro",
+    metro_link: "Gallieni (line 3) · 10-minute walk",
+    hours_label: "Opening hours",
+    hours_value: "Wednesday to Sunday · 12h30 – 19h30",
+    prices_title: "PRICES",
+    price_day: "Day Pass: 35 €",
+    price_hour: "Hourly: 8,90 €",
+    price_hour_mini: " for the 1st hour, then 5 € / 30 min",
+    price_family: "Parent & child: 15 €",
+    price_family_mini: " per child (2 h)",
+    price_day_desc: "Fuse beads all day, with no limit on time or pegboards. All materials included.",
+    price_hour_desc: "1<sup>st</sup> hour 8,90 €, then 5 € / 30 min.",
+    price_family_card: "Parent & child session: 15 € per child",
+    price_family_desc: "2 hours of fuse beads. The accompanying parent comes free. Extra time: 7,50 € per hour per child.",
+    footer_note: "We fuse (iron) all your creations for free. Accessories are extra.",
+    tab_hourly: "Hourly",
+    tab_day: "Full day",
+    tab_family: "Parent & child",
+    closed_title: "Studio closed",
+    closed_text: "We're closed on Mondays and Tuesdays. Please choose another day.",
+    fam_h2: "Parent & child session",
+    fam_intro: "1 adult with 1, 2 or 3 children, for 2 hours of fuse beads. Everyone gets their own station, assigned automatically.",
+    fam_step1: "1. How many children?",
+    fam_step2: "2. Start time",
+    fam_step3: "3. Activity",
+    fam_chip: "Fuse beads",
+    fam_price_title: "Price",
+    fam_price: "15 € per child for 2 h. Extra time: +7,50 € per hour per child, or +3,75 € per half hour. The parent comes along for free; if they'd like to make something too, it's the adult rate of 10 € / h, paid at the studio.",
+    client_placeholder: "Client name",
+    fam_go: "Pay the 8,90 € deposit →",
+    fam_go_admin: "Add parent & child booking",
+    legend_free: "Free",
+    legend_booked: "Booked",
+    legend_live: "In progress",
+    legend_pending: "Pending",
+    family: "Parent & child",
+    live_h2: "Live status",
+    live_hint: "These statuses update automatically from the Session Timer: press Start on a station in the Timer and it shows up here as “In progress”.",
+    btn_timer: "Open the Timer →",
+    btn_cards: "Loyalty cards →",
+    btn_refresh: "Refresh",
+    book_title: "Book this slot",
+    deposit: "Booking deposit: 8,90 €",
+    rest_onsite: "The rest is paid at the studio.",
+    act_question: "What would you like to make?",
+    act_beads: "Fuse beads",
+    act_felt: "Needle felting",
+    act_error: "Please choose an activity",
+    btn_cancel: "Cancel",
+    btn_pay: "Pay the deposit →",
+    admin_title: "Confirm a booking",
+    opt_hourly: "Hourly (1h + 1h buffer)",
+    opt_day: "Full day (12h30–19h30)",
+    btn_save: "Save",
+    btn_close: "Close",
+    btn_release_family: "Release the whole family",
+    admin_pw_prompt: "Admin password",
+    admin_pw_wrong: "Wrong password",
+    admin_conn_error: "Connection error",
+    st_load_error: "Couldn't load bookings",
+    poste: "Station {p}",
+    live_busy: "● In progress",
+    live_free: "○ Free",
+    sum_hourly: "{n} free slots",
+    sum_day: "{n} free stations",
+    sum_family: "{n} start times available",
+    cell_live: "In progress",
+    cell_occupied: "In use",
+    cell_occupied_admin: "in use",
+    role_parent: "Parent",
+    role_child: "Child",
+    fam_label: "Family {n}",
+    cell_pending: "Pending",
+    cell_day: "Full day",
+    cell_day_sub: "full day",
+    cell_booked: "Booked",
+    cell_buffer: "Buffer",
+    cell_unavailable: "Unavailable",
+    cell_free: "Free",
+    day_taken: "Full day booked",
+    day_busy: "Booked that day",
+    day_free: "Free all day",
+    fam_notice_item: "{range}",
+    fam_notice: "Parent & child session today: {items}",
+    list_sep: ", ",
+    fam_range: "{a} to {b}",
+    fam_people_one: "1 adult + {n} child",
+    fam_people_many: "1 adult + {n} children",
+    fam_hint_none: "No parent & child slots left on this day.",
+    fam_hint_kids: "Choose the number of children first.",
+    fam_when: " · {date}, {range}",
+    fam_remaining: "Left to pay at the studio: {amount} (extra time not included)",
+    st_slot_gone: "This slot is no longer available",
+    st_after_pay: "Once you've paid, Yaya will confirm your slot.",
+    book_title_day: "Station {p} · Full day",
+    book_desc_day: "{date}, from 12h30 to 19h30.",
+    book_title_hour: "Station {p} · {time}",
+    book_desc_hour: "{date}, from {time}.",
+    admin_title_cell: "Station {p} · {time} · {date}",
+    admin_title_day: "Station {p} · Full day · {date}",
+    admin_desc_edit: "Edit or release this slot.",
+    admin_desc_add: "Add a confirmed booking.",
+    admin_desc_edit_day: "Edit or release.",
+    admin_desc_add_day: "Add a full-day booking.",
+    btn_release_slot: "Release this slot",
+    btn_release: "Release",
+    admin_fam_desc: "{date}, {range} (buffer until {end}) · {people}",
+    admin_fam_client: "Client:",
+    admin_fam_rest: "Left to pay at the studio: {amount}",
+    confirm_release_family: "Release the whole family booking?",
+    confirm_release_slot: "Release this slot?",
+    st_release_fail: "Couldn't release",
+    st_fam_released: "Family booking released",
+    st_saving: "Saving…",
+    st_save_fail: "Couldn't save",
+    st_fam_conflict: "Not enough free stations (free: {free}; {needed} needed)",
+    none: "none",
+    st_refused: "Declined ({reason})",
+    st_fam_added: "Family booking added (stations {postes})",
+    st_use_release_family: "Parent & child booking: use “Release the whole family”",
+    st_saved: "Saved",
+    st_released: "Slot released",
+    st_past: "You can't book a date in the past"
+  }
+};
+const LANGS = ['fr','zh','en'];
+const HTML_LANG = {fr:'fr', zh:'zh-CN', en:'en'};
+const LANG_KEY = 'i18nextLng';  // même clé que le site principal (i18next)
+
+// 'fr-FR' -> 'fr', 'zh-CN' -> 'zh' ; tout le reste -> null
+function pickLang(v){ v = String(v||'').slice(0,2).toLowerCase(); return LANGS.indexOf(v)>=0 ? v : null; }
+// Ordre : ?lang=… dans l'URL, puis localStorage, puis langue du navigateur, sinon français.
+function detectLang(){
+  const fromUrl = pickLang(new URLSearchParams(location.search).get('lang'));
+  if(fromUrl) return fromUrl;
+  let saved = null;
+  try{ saved = pickLang(localStorage.getItem(LANG_KEY)); }catch(e){ saved = null; }
+  if(saved) return saved;
+  const navs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+  for(const n of navs){ const l = pickLang(n); if(l) return l; }
+  return 'fr';
+}
+let LANG = detectLang();
+
+// t('clé', {p:'A'}) -> texte dans la langue choisie (repli : français)
+function t(key, params){
+  let s = I18N[LANG] && I18N[LANG][key];
+  if(s == null) s = I18N.fr[key];
+  if(s == null){ console.warn('i18n: clé manquante', key); return ''; }
+  if(params) s = s.replace(/\{(\w+)\}/g, (m,k)=> params[k]!=null ? String(params[k]) : m);
+  return s;
+}
+// Textes fixes du HTML (data-i18n, data-i18n-html, data-i18n-placeholder) + <html lang> + <title>
+function applyLang(){
+  document.documentElement.lang = HTML_LANG[LANG];
+  document.title = t('page_title');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    const on = b.getAttribute('data-lang')===LANG;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+}
+// Clic sur le bouton de langue : change tout de suite, sans recharger la page ni les données.
+function setLang(l){
+  l = pickLang(l);
+  if(!l) return;
+  LANG = l;
+  try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+  applyLang();
+  if(typeof onLangChange==='function') onLangChange();
+}
+applyLang();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // ===== CONFIG =====
@@ -436,8 +907,12 @@ function famIcon(size, adult){
   const a = adult || '#332847';
   return `<svg class="fam-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="8.5" cy="6.5" r="3" fill="${a}"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="${a}"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg>`;
 }
+// Version française fixe : utilisée seulement pour les propriétés de commande Shopify (ne pas traduire).
 function familyPeopleFR(n){ return `1 adulte + ${n} enfant${n>1?'s':''}`; }
-function familyRange(h){ return `${slotLabel(h)} à ${slotLabel(h+2)}`; }
+function familyRangeFR(h){ return `${slotLabel(h)} à ${slotLabel(h+2)}`; }
+// Versions affichées à l'écran : suivent la langue choisie.
+function familyPeople(n){ return t(n>1?'fam_people_many':'fam_people_one',{n}); }
+function familyRange(h){ return t('fam_range',{a:slotLabel(h),b:slotLabel(h+2)}); }
 
 function todayStr(){
   const d = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
@@ -453,7 +928,16 @@ function pTime(){
   return new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function setStatus(msg,ok){const el=document.getElementById('statusMsg');el.textContent=msg||'';el.style.color=ok?'#0a6b4e':'#c47a9a';}
+// setStatus(clé du dictionnaire, ok, paramètres) ; le message est retraduit au changement de langue.
+let lastStatus = null;
+function setStatus(key,ok,params){ lastStatus = key ? {key,ok,params} : null; paintStatus(); }
+function paintStatus(){
+  const el=document.getElementById('statusMsg');
+  if(!lastStatus){ el.textContent=''; return; }
+  const k=lastStatus.key;
+  el.textContent = typeof k==='function' ? k() : t(k,lastStatus.params);
+  el.style.color=lastStatus.ok?'#0a6b4e':'#c47a9a';
+}
 
 // ===== ADMIN API (Edge Function studio-admin) =====
 async function adminApi(action,payload){
@@ -471,14 +955,14 @@ async function initAdmin(){
   if(!WANTS_ADMIN) return;
   let pw=null;
   try{ pw=sessionStorage.getItem(ADMIN_PW_KEY); }catch(e){}
-  if(!pw) pw=prompt('Mot de passe admin · 管理员密码');
+  if(!pw) pw=prompt(t('admin_pw_prompt'));
   if(!pw) return;
   adminPw=pw;
   const {error,unauthorized} = await adminApi('list',{date:currentDate});
   if(error){
     adminPw=null;
     try{ sessionStorage.removeItem(ADMIN_PW_KEY); }catch(e){}
-    alert(unauthorized?'Mot de passe incorrect · 密码错误':'Erreur de connexion · 连接失败');
+    alert(t(unauthorized?'admin_pw_wrong':'admin_conn_error'));
     return;
   }
   try{ sessionStorage.setItem(ADMIN_PW_KEY,pw); }catch(e){}
@@ -486,8 +970,10 @@ async function initAdmin(){
 }
 
 // ===== DATA =====
+let loadedOnce = false;  // évite d'afficher un tableau vide si on change de langue avant le 1er chargement
 async function loadAll(){
   await Promise.all([loadReservations(), loadLive()]);
+  loadedOnce = true;
   render();
 }
 async function loadReservations(){
@@ -498,7 +984,7 @@ async function loadReservations(){
   } else {
     ({data,error} = await sb.from('reservations_public').select('*').eq('date',currentDate));
   }
-  if(error){setStatus('Erreur de chargement · 加载失败');console.error(error);return;}
+  if(error){setStatus('st_load_error');console.error(error);return;}
   reservations = data||[];
 }
 async function loadLive(){
@@ -567,7 +1053,7 @@ function familyGroups(){
   });
   return [...m.values()].sort((a,b)=>a.start-b.start || String(a.id).localeCompare(String(b.id)));
 }
-function famLabel(gid){ return 'Famille ' + (familyGroups().findIndex(g=>g.id===gid)+1); }
+function famLabel(gid){ return t('fam_label',{n:familyGroups().findIndex(g=>g.id===gid)+1}); }
 
 // a slot is "past" once its start hour has begun, based on Paris wall-clock time
 // (Intl.DateTimeFormat with timeZone:'Europe/Paris' handles DST automatically —
@@ -623,7 +1109,7 @@ function render(){
       document.getElementById('livePanel').style.display='block';
       document.getElementById('liveGrid').innerHTML = POS.map(p=>{
         const l=liveStatus[p]||{};const busy=l.busy;
-        return `<div class="live-item ${busy?'busy':''}"><div class="p">Poste ${p} · 工作台${p}</div><div class="st">${busy?('● En cours'+(l.client_name?' · '+esc(l.client_name):'')):'○ Libre'}</div></div>`;
+        return `<div class="live-item ${busy?'busy':''}"><div class="p">${t('poste',{p})}</div><div class="st">${busy?(t('live_busy')+(l.client_name?' · '+esc(l.client_name):'')):t('live_free')}</div></div>`;
       }).join('');
     }
     return;
@@ -631,18 +1117,18 @@ function render(){
   if(bookMode==='hourly') renderHourly(); else if(bookMode==='day') renderDay(); else renderFamily();
   const free = countFree();
   document.getElementById('summary').textContent = bookMode==='hourly'
-    ? `${free} créneaux libres · 个可约`
+    ? t('sum_hourly',{n:free})
     : bookMode==='day'
-    ? `${POS.filter(p=>!dayResOn(p)).length} postes libres · 个工位可约`
-    : `${FAMILY_STARTS.filter(h=>familyStartOk(h,1)).length} horaires possibles · 个可选时段`;
+    ? t('sum_day',{n:POS.filter(p=>!dayResOn(p)).length})
+    : t('sum_family',{n:FAMILY_STARTS.filter(h=>familyStartOk(h,1)).length});
   if(IS_ADMIN){
     document.getElementById('livePanel').style.display='block';
     document.getElementById('liveGrid').innerHTML = POS.map(p=>{
       const l = liveStatus[p]||{};
       const busy = l.busy;
       return `<div class="live-item ${busy?'busy':''}">
-        <div class="p">Poste ${p} · 工作台${p}</div>
-        <div class="st">${busy?('● En cours'+(l.client_name?' · '+esc(l.client_name):'')):'○ Libre'}</div>
+        <div class="p">${t('poste',{p})}</div>
+        <div class="st">${busy?(t('live_busy')+(l.client_name?' · '+esc(l.client_name):'')):t('live_free')}</div>
       </div>`;
     }).join('');
   }
@@ -650,7 +1136,7 @@ function render(){
 
 function renderHourly(){
   document.getElementById('headRow').innerHTML =
-    '<th class="corner"></th>' + POS.map(p=>`<th>Poste ${p}<br><span style="font-size:10px;font-weight:600;color:#b8a8d4;">工作台${p}</span></th>`).join('');
+    '<th class="corner"></th>' + POS.map(p=>`<th>${t('poste',{p})}</th>`).join('');
   document.getElementById('boardBody').innerHTML = HOURS.map(h=>{
     const cells = POS.map(p=>cellHtml(p,h)).join('');
     return `<tr><td class="time-label">${slotLabel(h)}</td>${cells}</tr>`;
@@ -663,37 +1149,37 @@ function cellHtml(p,h){
   if(todayIsShown && live && live.busy){
     const nowH = currentSlotHour();
     if(h===nowH){
-      return `<td><div class="cell cell-live">En cours · 进行中<span class="sub">${IS_ADMIN?(live.client_name?esc(live.client_name):'occupé'):'Occupé · 使用中'}</span></div></td>`;
+      return `<td><div class="cell cell-live">${t('cell_live')}<span class="sub">${IS_ADMIN?(live.client_name?esc(live.client_name):t('cell_occupied_admin')):t('cell_occupied')}</span></div></td>`;
     }
   }
   const r = resAt(p,h);
   if(r && r.type==='family'){
-    const role = r.party_role==='parent' ? 'Parent · 家长' : (r.party_role==='child' ? 'Enfant · 孩子' : '');
+    const role = r.party_role==='parent' ? t('role_parent') : (r.party_role==='child' ? t('role_child') : '');
     const sub = IS_ADMIN
       ? `${famLabel(r.group_id)}${role?' · '+role:''}${r.client_name?'<br>'+esc(r.client_name):''}`
-      : '亲子';
+      : '';
     const click = IS_ADMIN ? `onclick="adminEditFamily('${r.group_id}')"` : '';
-    return `<td><div class="cell cell-family${IS_ADMIN?' admin':''}" ${click}>${famIcon(16)}Parent-enfant<span class="sub">${sub}</span></div></td>`;
+    return `<td><div class="cell cell-family${IS_ADMIN?' admin':''}" ${click}>${famIcon(16)}${t('family')}${sub?`<span class="sub">${sub}</span>`:''}</div></td>`;
   }
   if(r){
     const cls = r.status==='pending'?'cell-pending':'cell-booked';
-    const label = r.status==='pending'?'À confirmer · 待确认':(r.type==='journee'?'Journée · 全天':'Réservé · 已订');
-    const sub = IS_ADMIN && r.client_name ? esc(r.client_name) : (r.type==='journee'?'journée':'');
+    const label = r.status==='pending'?t('cell_pending'):(r.type==='journee'?t('cell_day'):t('cell_booked'));
+    const sub = IS_ADMIN && r.client_name ? esc(r.client_name) : (r.type==='journee'?t('cell_day_sub'):'');
     const click = IS_ADMIN ? `onclick="adminEditCell('${p}',${h})"` : '';
     return `<td><div class="cell ${cls}" ${click}>${label}${sub?`<span class="sub">${sub}</span>`:''}</div></td>`;
   }
   if(isBufferAt(p,h)){
     const click = IS_ADMIN ? `onclick="adminEditCell('${p}',${h})"` : '';
-    return `<td><div class="cell cell-booked" ${click}>Tampon · 缓冲<span class="sub">1h</span></div></td>`;
+    return `<td><div class="cell cell-booked" ${click}>${t('cell_buffer')}<span class="sub">1h</span></div></td>`;
   }
   if(!IS_ADMIN && familyStartsAt(p,h+1)){
-    return `<td><div class="cell cell-booked">Indisponible · 不可约</div></td>`;
+    return `<td><div class="cell cell-booked">${t('cell_unavailable')}</div></td>`;
   }
   if(!IS_ADMIN && isPastSlot(currentDate,h)){
-    return `<td><div class="cell cell-free past">Libre · 可约</div></td>`;
+    return `<td><div class="cell cell-free past">${t('cell_free')}</div></td>`;
   }
   const click = IS_ADMIN ? `onclick="adminEditCell('${p}',${h})"` : `onclick="openBook('${p}',${h},'hourly')"`;
-  return `<td><div class="cell cell-free" ${click}>Libre · 可约</div></td>`;
+  return `<td><div class="cell cell-free" ${click}>${t('cell_free')}</div></td>`;
 }
 
 function renderDay(){
@@ -707,14 +1193,14 @@ function renderDay(){
       const who = taken && IS_ADMIN && taken.client_name ? ' · '+esc(taken.client_name) : '';
       const click = IS_ADMIN ? `onclick="adminEditDay('${p}')"` : '';
       return `<div class="day-poste taken" ${click}>
-        <div class="pn">Poste ${p} · 工作台${p}</div>
-        <div class="ps">${taken?'Journée réservée · 全天已订':'Occupé ce jour · 当天已占'}${who}</div>
+        <div class="pn">${t('poste',{p})}</div>
+        <div class="ps">${taken?t('day_taken'):t('day_busy')}${who}</div>
       </div>`;
     }
     const click = IS_ADMIN ? `onclick="adminEditDay('${p}')"` : `onclick="openBook('${p}',${OPEN},'journee')"`;
     return `<div class="day-poste free" ${click}>
-      <div class="pn">Poste ${p} · 工作台${p}</div>
-      <div class="ps">Libre toute la journée · 全天可约</div>
+      <div class="pn">${t('poste',{p})}</div>
+      <div class="ps">${t('day_free')}</div>
     </div>`;
   }).join('');
 }
@@ -724,7 +1210,7 @@ function renderFamNotice(closed){
   const starts = [...new Set(reservations.filter(r=>r.type==='family').map(r=>r.start_hour))].sort((a,b)=>a-b);
   if(closed || !starts.length){ el.style.display='none'; el.innerHTML=''; return; }
   el.style.display = 'flex';
-  el.innerHTML = famIcon(18) + '<span><span class="fn-fr">' + starts.map(h=>`Créneau parent-enfant ${familyRange(h)}`).join(' ; ') + '</span><span class="fn-sep"> · </span><span class="fn-zh">当天有亲子时段</span></span>';
+  el.innerHTML = famIcon(18) + '<span>' + esc(t('fam_notice',{items:starts.map(h=>t('fam_notice_item',{range:familyRange(h)})).join(t('list_sep'))})) + '</span>';
 }
 
 function renderFamily(){
@@ -733,35 +1219,35 @@ function renderFamily(){
   if(famStart!==null && (!famKids || !familyStartOk(famStart,famKids))) famStart = null;
   document.getElementById('famKids').innerHTML = [1,2,3].map(n=>{
     const ok = FAMILY_STARTS.some(h=>familyStartOk(h,n));
-    return `<button class="opt${famKids===n?' active':''}" ${ok?'':'disabled'} onclick="famPickKids(${n})">${familyPeopleFR(n)}<span class="sub">1 位家长 + ${n} 个孩子</span></button>`;
+    return `<button class="opt${famKids===n?' active':''}" ${ok?'':'disabled'} onclick="famPickKids(${n})">${familyPeople(n)}</button>`;
   }).join('');
   document.getElementById('famTimes').innerHTML = FAMILY_STARTS.map(h=>{
     const ok = famKids && familyStartOk(h,famKids);
-    return `<button class="opt${famStart===h?' active':''}" ${ok?'':'disabled'} onclick="famPickStart(${h})">${familyRange(h)}<span class="sub">${slotLabel(h)} 至 ${slotLabel(h+2)}</span></button>`;
+    return `<button class="opt${famStart===h?' active':''}" ${ok?'':'disabled'} onclick="famPickStart(${h})">${familyRange(h)}</button>`;
   }).join('');
   const anyKids = [1,2,3].some(n=>FAMILY_STARTS.some(h=>familyStartOk(h,n)));
   document.getElementById('famHint').textContent = !anyKids
-    ? 'Plus de créneau parent-enfant ce jour. · 当天没有可约的亲子时段。'
-    : (!famKids ? 'Choisissez d\'abord le nombre d\'enfants. · 请先选择孩子人数。' : '');
+    ? t('fam_hint_none')
+    : (!famKids ? t('fam_hint_kids') : '');
   const total = document.getElementById('famTotal');
   if(famKids){
     total.style.display = 'block';
-    total.innerHTML = `<strong>${familyPeopleFR(famKids)}</strong>${famStart!==null?' · '+frDate(currentDate)+', '+familyRange(famStart):''}<br>`
-      + `Acompte de réservation : 8,90 € · 预约金 8,90 €<br>`
-      + `Reste à régler sur place : <strong>${FAMILY_REMAINING[famKids]}</strong> (hors dépassement) · 到店需付 ${FAMILY_REMAINING[famKids]}（不含超时）`;
+    total.innerHTML = `<strong>${familyPeople(famKids)}</strong>${famStart!==null?esc(t('fam_when',{date:fmtDate(currentDate),range:familyRange(famStart)})):''}<br>`
+      + `${esc(t('deposit'))}<br>`
+      + t('fam_remaining',{amount:`<strong>${FAMILY_REMAINING[famKids]}</strong>`});
   } else {
     total.style.display = 'none';
   }
   document.getElementById('famClient').style.display = IS_ADMIN ? 'block' : 'none';
   const go = document.getElementById('famGo');
   go.disabled = !(famKids && famStart!==null);
-  go.textContent = IS_ADMIN ? 'Ajouter la réservation parent-enfant · 添加亲子预约' : 'Payer l\'acompte 8,90 € · 支付预约金 →';
+  go.textContent = IS_ADMIN ? t('fam_go_admin') : t('fam_go');
 }
 function famPickKids(n){ famKids = n; if(famStart!==null && !familyStartOk(famStart,n)) famStart = null; render(); }
 function famPickStart(h){ famStart = h; render(); }
 function famGo(){
   if(!famKids || famStart===null) return;
-  if(!familyStartOk(famStart,famKids)){ setStatus('Ce créneau n\'est plus disponible · 该时段已不可约'); render(); return; }
+  if(!familyStartOk(famStart,famKids)){ setStatus('st_slot_gone'); render(); return; }
   if(IS_ADMIN){ adminAddFamily(); return; }
   const n = famKids, h = famStart;
   const url = SHOP_DOMAIN + '/cart/add'
@@ -770,10 +1256,10 @@ function famGo(){
     + '&properties[Enfants]=' + encodeURIComponent(String(n))
     + '&properties[Personnes]=' + encodeURIComponent(familyPeopleFR(n))
     + '&properties[Date]=' + encodeURIComponent(currentDate)
-    + '&properties[Heure]=' + encodeURIComponent(familyRange(h))
+    + '&properties[Heure]=' + encodeURIComponent(familyRangeFR(h))
     + '&properties[' + encodeURIComponent('Activité') + ']=' + encodeURIComponent('Perles à repasser · 拼豆');
   window.open(url,'_blank');
-  setStatus('Après le paiement, votre créneau sera confirmé par Yaya. · 付款后由 Yaya 确认',true);
+  setStatus('st_after_pay',true);
 }
 
 function countFree(){
@@ -790,14 +1276,20 @@ function openBook(p,h,type){
   document.getElementById('actBeads').classList.remove('active');
   document.getElementById('actFelt').classList.remove('active');
   document.getElementById('actError').style.display = 'none';
-  if(type==='journee'){
-    document.getElementById('bookTitle').textContent=`Poste ${p} · 工作台${p} · Journée entière · 全天`;
-    document.getElementById('bookDesc').textContent=`Le ${frDate(currentDate)}, de 12h30 à 19h30. · ${frDate(currentDate)}，12h30 至 19h30。`;
-  } else {
-    document.getElementById('bookTitle').textContent=`Poste ${p} · 工作台${p} · ${slotLabel(h)}`;
-    document.getElementById('bookDesc').textContent=`Le ${frDate(currentDate)}, à partir de ${slotLabel(h)}. · ${frDate(currentDate)}，${slotLabel(h)} 起。`;
-  }
+  paintBook();
   document.getElementById('bookOverlay').classList.add('open');
+}
+// titre + description de la fenêtre de réservation (rappelé au changement de langue)
+function paintBook(){
+  if(!pending) return;
+  const p = pending.poste, h = pending.hour;
+  if(pending.type==='journee'){
+    document.getElementById('bookTitle').textContent=t('book_title_day',{p});
+    document.getElementById('bookDesc').textContent=t('book_desc_day',{date:fmtDate(currentDate)});
+  } else {
+    document.getElementById('bookTitle').textContent=t('book_title_hour',{p,time:slotLabel(h)});
+    document.getElementById('bookDesc').textContent=t('book_desc_hour',{date:fmtDate(currentDate),time:slotLabel(h)});
+  }
 }
 function setActivite(v){
   if(!pending) return;
@@ -827,31 +1319,41 @@ function goPay(){
     + '&properties[Type]=' + encodeURIComponent(typeLabel)
     + '&properties[' + encodeURIComponent('Activité') + ']=' + encodeURIComponent(activiteLabel);
   window.open(url,'_blank'); closeBook();
-  setStatus('Après le paiement, votre créneau sera confirmé par Yaya. · 付款后由 Yaya 确认',true);
+  setStatus('st_after_pay',true);
 }
 
 // ===== ADMIN =====
+let adminCtx = null;  // ce que montre la fenêtre admin, pour la retraduire au changement de langue
 function adminEditCell(p,h){
   pending={poste:p,hour:h,type:'hourly'};
   const existing = resAt(p,h);
-  document.getElementById('adminTitle').textContent=`Poste ${p} · 工作台${p} · ${slotLabel(h)} · ${frDate(currentDate)}`;
-  document.getElementById('adminDesc').textContent = existing?'Modifier ou libérer ce créneau. · 修改或释放此时段。':'Ajouter une réservation confirmée. · 添加已确认预约。';
+  adminCtx = {kind:'cell',p,h,existing:existing?existing.id:null};
+  paintAdmin();
   document.getElementById('adminClient').value = existing?existing.client_name||'':'';
   document.getElementById('adminType').value = existing?existing.type:'hourly';
-  const ex=document.getElementById('adminExisting');
-  ex.innerHTML = existing?`<button class="abtn" style="width:100%;color:#c47a9a;border-color:#f0d4e2;" onclick="deleteReservation(${existing.id})">Libérer ce créneau · 释放此时段</button>`:'';
   document.getElementById('adminOverlay').classList.add('open');
+}
+function paintAdmin(){
+  if(!adminCtx) return;
+  const {kind,p,h,existing} = adminCtx;
+  const date = fmtDate(currentDate);
+  document.getElementById('adminTitle').textContent = kind==='cell'
+    ? t('admin_title_cell',{p,time:slotLabel(h),date})
+    : t('admin_title_day',{p,date});
+  document.getElementById('adminDesc').textContent = kind==='cell'
+    ? t(existing!==null?'admin_desc_edit':'admin_desc_add')
+    : t(existing!==null?'admin_desc_edit_day':'admin_desc_add_day');
+  const ex=document.getElementById('adminExisting');
+  ex.innerHTML = existing!==null?`<button class="abtn" style="width:100%;color:#c47a9a;border-color:#f0d4e2;" onclick="deleteReservation(${existing})">${esc(t(kind==='cell'?'btn_release_slot':'btn_release'))}</button>`:'';
 }
 function adminEditDay(p){
   pending={poste:p,hour:OPEN,type:'journee'};
   const existing = dayResOn(p) || reservations.find(r=>r.poste===p);
   if(existing && existing.type==='family'){ adminEditFamily(existing.group_id); return; }
-  document.getElementById('adminTitle').textContent=`Poste ${p} · 工作台${p} · Journée · 全天 · ${frDate(currentDate)}`;
-  document.getElementById('adminDesc').textContent = existing?'Modifier ou libérer. · 修改或释放。':'Ajouter une réservation journée. · 添加全天预约。';
+  adminCtx = {kind:'day',p,h:OPEN,existing:existing?existing.id:null};
+  paintAdmin();
   document.getElementById('adminClient').value = existing?existing.client_name||'':'';
   document.getElementById('adminType').value = 'journee';
-  const ex=document.getElementById('adminExisting');
-  ex.innerHTML = existing?`<button class="abtn" style="width:100%;color:#c47a9a;border-color:#f0d4e2;" onclick="deleteReservation(${existing.id})">Libérer · 释放</button>`:'';
   document.getElementById('adminOverlay').classList.add('open');
 }
 function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
@@ -862,39 +1364,40 @@ function adminEditFamily(gid){
   if(!rows.length) return;
   pendingFamily = gid;
   const h = rows[0].start_hour, kids = rows.length-1;
-  document.getElementById('famTitle').textContent = `${famLabel(gid)} · Parent-enfant · 亲子`;
+  document.getElementById('famTitle').removeAttribute('data-i18n');
+  document.getElementById('famTitle').textContent = `${famLabel(gid)} · ${t('family')}`;
   document.getElementById('famDesc').innerHTML =
-    `${frDate(currentDate)}, ${familyRange(h)} (tampon jusqu'à ${slotLabel(h+3)}) · ${familyPeopleFR(kids)} · 1 位家长 + ${kids} 个孩子`
-    + (rows[0].client_name ? `<br>Client · 客户 : <strong>${esc(rows[0].client_name)}</strong>` : '')
-    + `<br>Reste sur place · 到店需付 : ${FAMILY_REMAINING[kids]||'?'}`;
+    esc(t('admin_fam_desc',{date:fmtDate(currentDate),range:familyRange(h),end:slotLabel(h+3),people:familyPeople(kids)}))
+    + (rows[0].client_name ? `<br>${esc(t('admin_fam_client'))} <strong>${esc(rows[0].client_name)}</strong>` : '')
+    + `<br>${esc(t('admin_fam_rest',{amount:FAMILY_REMAINING[kids]||'?'}))}`;
   document.getElementById('famMembers').innerHTML = rows.map(r=>
-    `<div class="fam-member"><span>Poste ${r.poste} · 工作台${r.poste}</span><span>${r.party_role==='parent'?'Parent · 家长':'Enfant · 孩子'}</span></div>`).join('');
+    `<div class="fam-member"><span>${t('poste',{p:r.poste})}</span><span>${r.party_role==='parent'?t('role_parent'):t('role_child')}</span></div>`).join('');
   document.getElementById('famOverlay').classList.add('open');
 }
 function closeFam(){document.getElementById('famOverlay').classList.remove('open');}
 async function releaseFamily(){
   if(!pendingFamily) return;
-  if(!confirm('Libérer toute la famille ? · 确定整组释放？')) return;
+  if(!confirm(t('confirm_release_family'))) return;
   const {error} = await adminApi('delete_family',{group_id:pendingFamily});
-  if(error){setStatus('Échec · 释放失败');return;}
-  closeFam(); setStatus('Famille libérée · 已整组释放',true); await loadAll();
+  if(error){setStatus('st_release_fail');return;}
+  closeFam(); setStatus('st_fam_released',true); await loadAll();
 }
 async function adminAddFamily(){
   const client = document.getElementById('famClient').value.trim();
-  setStatus('Enregistrement… · 保存中');
+  setStatus('st_saving');
   const {data,error} = await adminApi('insert_family',{date:currentDate,start_hour:famStart,children:famKids,client_name:client});
-  if(error){setStatus('Échec · 保存失败');console.error(error);return;}
+  if(error){setStatus('st_save_fail');console.error(error);return;}
   if(!data || !data.ok){
     const r = (data && data.result) || {};
     setStatus(r.status==='conflict'
-      ? `Pas assez de postes libres · 工位不够 (libres : ${(r.free_postes||[]).join(', ')||'aucun'} ; il en faut ${r.needed})`
-      : `Refusé · 被拒绝 (${r.reason||r.status||'?'})`);
+      ? ()=>t('st_fam_conflict',{free:(r.free_postes||[]).join(', ')||t('none'),needed:r.needed})
+      : ()=>t('st_refused',{reason:r.reason||r.status||'?'}));
     await loadAll();
     return;
   }
   famKids = null; famStart = null;
   document.getElementById('famClient').value = '';
-  setStatus(`Famille ajoutée · 已添加亲子预约 (postes ${(data.result.postes||[]).join(', ')})`,true);
+  setStatus('st_fam_added',true,{postes:(data.result.postes||[]).join(', ')});
   await loadAll();
 }
 
@@ -902,8 +1405,8 @@ async function saveReservation(){
   const client=document.getElementById('adminClient').value.trim();
   const type=document.getElementById('adminType').value;
   const existing = type==='journee' ? (dayResOn(pending.poste)||reservations.find(r=>r.poste===pending.poste)) : resAt(pending.poste,pending.hour);
-  if(existing && existing.type==='family'){ setStatus('Réservation parent-enfant : utilisez « Libérer toute la famille » · 亲子预约请整组释放'); return; }
-  setStatus('Enregistrement… · 保存中');
+  if(existing && existing.type==='family'){ setStatus('st_use_release_family'); return; }
+  setStatus('st_saving');
   let error;
   if(existing){
     ({error}=await adminApi('update',{id:existing.id,fields:{client_name:client,type,start_hour:type==='journee'?OPEN:pending.hour}}));
@@ -913,22 +1416,30 @@ async function saveReservation(){
       type,client_name:client
     }}));
   }
-  if(error){setStatus('Échec · 保存失败');console.error(error);return;}
-  closeAdmin(); setStatus('Enregistré · 已保存',true); await loadAll();
+  if(error){setStatus('st_save_fail');console.error(error);return;}
+  closeAdmin(); setStatus('st_saved',true); await loadAll();
 }
 async function deleteReservation(id){
-  if(!confirm('Libérer ce créneau ? · 确定释放此时段？')) return;
+  if(!confirm(t('confirm_release_slot'))) return;
   const {error}=await adminApi('delete',{id});
-  if(error){setStatus('Échec · 释放失败');return;}
-  closeAdmin(); setStatus('Créneau libéré · 已释放',true); await loadAll();
+  if(error){setStatus('st_release_fail');return;}
+  closeAdmin(); setStatus('st_released',true); await loadAll();
 }
 
 // ===== date helpers =====
 function frDate(s){const[y,m,d]=s.split('-');return `${d}/${m}/${y}`;}
+// date affichée selon la langue : fr 18/12/2026 · zh 12月18日 周三 · en Wed 18 Dec
+function fmtDate(s){
+  if(LANG==='fr') return frDate(s);
+  const [y,m,d]=s.split('-').map(Number);
+  const wd=new Date(s+'T12:00:00').getDay();
+  if(LANG==='zh') return `${m}月${d}日 ${['周日','周一','周二','周三','周四','周五','周六'][wd]}`;
+  return `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][wd]} ${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]}`;
+}
 function shiftDay(n){
   const d=new Date(currentDate+'T12:00:00');d.setDate(d.getDate()+n);
   const next=d.toISOString().slice(0,10);
-  if(!IS_ADMIN && next<todayStr()){ setStatus('Impossible de réserver dans le passé · 不能预约过去的日期'); return; }
+  if(!IS_ADMIN && next<todayStr()){ setStatus('st_past'); return; }
   currentDate=next;
   document.getElementById('datePick').value=currentDate;
   loadAll();
@@ -936,7 +1447,7 @@ function shiftDay(n){
 function onDateChange(){
   const picked=document.getElementById('datePick').value||todayStr();
   if(!IS_ADMIN && picked<todayStr()){
-    setStatus('Impossible de réserver dans le passé · 不能预约过去的日期');
+    setStatus('st_past');
     document.getElementById('datePick').value=currentDate;
     return;
   }
@@ -948,15 +1459,24 @@ function onDateChange(){
 (async function init(){
   await initAdmin();
   if(IS_ADMIN){
-    document.getElementById('modeTag').textContent='Admin';
+    document.getElementById('modeTag').setAttribute('data-i18n','mode_admin');
+    document.getElementById('modeTag').textContent=t('mode_admin');
     document.getElementById('modeTag').classList.add('admin');
   }
   if(!IS_ADMIN){ document.getElementById('datePick').min = todayStr(); }
   document.getElementById('tabFamilyIcon').innerHTML = famIcon(18,'currentColor');
-  document.getElementById('legendFamily').innerHTML = famIcon(14) + 'Parent-enfant · 亲子';
+  document.getElementById('legendFamily').innerHTML = famIcon(14) + `<span data-i18n="family">${t('family')}</span>`;
   document.getElementById('datePick').value=currentDate;
   loadAll();
 })();
+// Changement de langue : on redessine tout ce qui est généré en JS, sans recharger les données.
+function onLangChange(){
+  if(loadedOnce) render();
+  paintStatus();
+  if(document.getElementById('bookOverlay').classList.contains('open')) paintBook();
+  if(document.getElementById('adminOverlay').classList.contains('open')) paintAdmin();
+  if(document.getElementById('famOverlay').classList.contains('open') && pendingFamily) adminEditFamily(pendingFamily);
+}
 setInterval(()=>{document.getElementById('pt').textContent=pTime();},1000);
 setInterval(()=>{ if(IS_ADMIN) loadLive().then(render); },20000);
 </script>
