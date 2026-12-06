@@ -153,7 +153,7 @@
   .price-mini li{font-size:12px;line-height:1.6;color:#332847;}
   .price-card strong{display:block;font-size:12.5px;margin-bottom:2px;}
   .footer-zh{color:#5a4f6a;font-size:11px;}
-  .footer-note{margin-top:6px;text-align:center;font-size:11px;color:#7B6A9B;}
+  .footer-note{margin-top:14px;text-align:center;font-size:11px;color:#7B6A9B;}
 
   /* ===== Mode maintenance (vue client) ===== */
   .maint-card{display:none;background:#332847;color:#F5EFE6;border-radius:14px;padding:22px 18px;margin-bottom:1rem;text-align:center;}
@@ -232,25 +232,27 @@
   <div class="info-line"><strong>🕐 <span data-i18n="hours_label">Horaires</span></strong> <span data-i18n="hours_value">Du mercredi au dimanche · 12h30 – 19h30</span></div>
   <div class="info-title" style="margin-top:8px;" data-i18n="prices_title">TARIFS</div>
   <ul class="price-mini">
-    <li>☀️ <strong data-i18n="price_day">Pass Journée : 35 €</strong></li>
-    <li>🕐 <strong data-i18n="price_hour">À l'heure : 8,90 €</strong><span data-i18n="price_hour_mini"> la 1ʳᵉ heure, puis 5 € / 30 min</span></li>
-    <li><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> <strong data-i18n="price_family">Parent-enfant : 15 €</strong><span data-i18n="price_family_mini"> par enfant (2 h)</span></li>
+    <li><strong data-i18n="pc_adult_title">Adultes et 12 ans et plus</strong><span data-i18n="mini_adult"> : 8,90 € la 1ʳᵉ heure · journée 35 €</span></li>
+    <li><strong data-i18n="pc_child_title">Enfants de moins de 12 ans</strong><span data-i18n="mini_child"> : 15 € les 2 h · journée 30 €</span></li>
+    <li><strong data-i18n="pc_smart_title">Planche intelligente</strong><span data-i18n="mini_smart"> · +3 € par utilisation</span></li>
   </ul>
   <div class="price-cards">
     <div class="price-card">
-      <strong>☀️ <span data-i18n="price_day">Pass Journée : 35 €</span></strong>
-      <span data-i18n="price_day_desc">Perles à repasser, journée sans limite de temps ni de plaques. Matériel inclus.</span>
+      <strong data-i18n="pc_adult_title">Adultes et 12 ans et plus</strong>
+      <span data-i18n="pc_adult_hour">À l'heure : 8,90 € la 1ʳᵉ heure, puis 5 € / 30 min</span><br>
+      <span data-i18n="pc_adult_day">Journée (12h30 – 19h30) : 35 €</span>
     </div>
     <div class="price-card">
-      <strong>🕐 <span data-i18n="price_hour">À l'heure : 8,90 €</span></strong>
-      <span data-i18n-html="price_hour_desc">1<sup>ʳᵉ</sup> heure 8,90 €, puis 5 € / 30 min.</span>
+      <strong data-i18n="pc_child_title">Enfants de moins de 12 ans</strong>
+      <span data-i18n="pc_child_2h">2 heures : 15 €, puis 7,50 € par heure, dans la limite de 30 €</span><br>
+      <span data-i18n="pc_child_day">Journée (12h30 – 19h30) : 30 €</span>
     </div>
     <div class="price-card">
-      <strong><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;"><circle cx="8.5" cy="6.5" r="3" fill="#332847"/><path d="M3.5 20v-3.5a5 5 0 0 1 10 0V20z" fill="#332847"/><circle cx="17" cy="10.5" r="2.3" fill="#4db8a0"/><path d="M13.6 20v-2.2a3.4 3.4 0 0 1 6.8 0V20z" fill="#4db8a0"/><rect x="2.5" y="20.6" width="19" height="1.6" rx=".8" fill="#c47a9a"/></svg> <span data-i18n="price_family_card">Atelier parent-enfant : 15 € par enfant</span></strong>
-      <span data-i18n="price_family_desc">2 h de perles à repasser. Le parent accompagne gratuitement. Dépassement : 7,50 € par heure et par enfant.</span>
+      <strong data-i18n="pc_smart_title">Planche intelligente</strong>
+      <span data-i18n="pc_smart_price">+3 € par utilisation</span>
     </div>
   </div>
-  <p class="footer-note" data-i18n="footer_note">Thermocollage offert pour toutes vos créations. Accessoires en supplément.</p>
+  <p class="footer-note" data-i18n="footer_note">Matériel inclus, plaques classiques comprises. Repassage offert pour toutes vos créations, accessoires en supplément.</p>
 </div>
 
 <!-- Hourly vs Full-day switch -->
@@ -313,7 +315,7 @@
     <span class="fam-chip"><svg viewBox="0 0 64 64" width="16" height="16" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg><span data-i18n="fam_chip">Perles à repasser</span></span>
 
     <div class="fam-step" data-i18n="fam_price_title">Tarif</div>
-    <div class="fam-price" data-i18n="fam_price">15 € par enfant pour 2 h. Dépassement : +7,50 € par heure et par enfant, ou +3,75 € par demi-heure. Le parent accompagne gratuitement ; s'il crée aussi, tarif adulte 10 € / h sur place.</div>
+    <div class="fam-price" data-i18n="fam_price">15 € par enfant de moins de 12 ans pour 2 h, puis 7,50 € par heure, dans la limite de 30 €. Les 12 ans et plus paient le tarif adulte.</div>
 
     <div class="fam-total" id="famTotal" style="display:none;"></div>
     <input type="text" id="famClient" placeholder="Nom du client" data-i18n-placeholder="client_placeholder" style="display:none;width:100%;margin-top:12px;padding:8px 10px;border:1px solid #E8E3F0;border-radius:8px;font-family:'Dosis',sans-serif;font-size:13px;color:#332847;background:#F5EFE6;">
@@ -417,16 +419,18 @@ const I18N = {
     hours_label: "Horaires",
     hours_value: "Du mercredi au dimanche · 12h30 – 19h30",
     prices_title: "TARIFS",
-    price_day: "Pass Journée : 35 €",
-    price_hour: "À l'heure : 8,90 €",
-    price_hour_mini: " la 1ʳᵉ heure, puis 5 € / 30 min",
-    price_family: "Parent-enfant : 15 €",
-    price_family_mini: " par enfant (2 h)",
-    price_day_desc: "Perles à repasser, journée sans limite de temps ni de plaques. Matériel inclus.",
-    price_hour_desc: "1<sup>ʳᵉ</sup> heure 8,90 €, puis 5 € / 30 min.",
-    price_family_card: "Atelier parent-enfant : 15 € par enfant",
-    price_family_desc: "2 h de perles à repasser. Le parent accompagne gratuitement. Dépassement : 7,50 € par heure et par enfant.",
-    footer_note: "Thermocollage offert pour toutes vos créations. Accessoires en supplément.",
+    pc_adult_title: "Adultes et 12 ans et plus",
+    pc_adult_hour: "À l'heure : 8,90 € la 1ʳᵉ heure, puis 5 € / 30 min",
+    pc_adult_day: "Journée (12h30 – 19h30) : 35 €",
+    pc_child_title: "Enfants de moins de 12 ans",
+    pc_child_2h: "2 heures : 15 €, puis 7,50 € par heure, dans la limite de 30 €",
+    pc_child_day: "Journée (12h30 – 19h30) : 30 €",
+    pc_smart_title: "Planche intelligente",
+    pc_smart_price: "+3 € par utilisation",
+    mini_adult: " : 8,90 € la 1ʳᵉ heure · journée 35 €",
+    mini_child: " : 15 € les 2 h · journée 30 €",
+    mini_smart: " · +3 € par utilisation",
+    footer_note: "Matériel inclus, plaques classiques comprises. Repassage offert pour toutes vos créations, accessoires en supplément.",
     tab_hourly: "À l'heure",
     tab_day: "Journée",
     tab_family: "Parent-enfant",
@@ -439,7 +443,7 @@ const I18N = {
     fam_step3: "3. Activité",
     fam_chip: "Perles à repasser",
     fam_price_title: "Tarif",
-    fam_price: "15 € par enfant pour 2 h. Dépassement : +7,50 € par heure et par enfant, ou +3,75 € par demi-heure. Le parent accompagne gratuitement ; s'il crée aussi, tarif adulte 10 € / h sur place.",
+    fam_price: "15 € par enfant de moins de 12 ans pour 2 h, puis 7,50 € par heure, dans la limite de 30 €. Les 12 ans et plus paient le tarif adulte.",
     client_placeholder: "Nom du client",
     fam_go: "Payer l'acompte 8,90 € →",
     fam_go_admin: "Ajouter la réservation parent-enfant",
@@ -554,16 +558,18 @@ const I18N = {
     hours_label: "营业时间",
     hours_value: "周三至周日 · 12h30 – 19h30",
     prices_title: "收费方式",
-    price_day: "一整天：35 €",
-    price_hour: "按小时：8,90 €",
-    price_hour_mini: "（第 1 小时），之后每半小时 +5 €",
-    price_family: "亲子：15 €",
-    price_family_mini: " / 每个孩子（2 小时）",
-    price_day_desc: "拼豆全天不限时长、不限拼豆板，材料全含。",
-    price_hour_desc: "第 1 小时 8,90 €，之后每半小时 +5 €。",
-    price_family_card: "亲子时段：每个孩子 15 €",
-    price_family_desc: "拼豆 2 小时，每个孩子 15 €，家长陪同免费。超时每个孩子每小时 7,50 €。",
-    footer_note: "所有作品烫画免费，配件另计。",
+    pc_adult_title: "成人及 12 岁以上",
+    pc_adult_hour: "按小时：第 1 小时 8,90 €，之后每半小时 +5 €",
+    pc_adult_day: "全天（12h30–19h30）：35 €",
+    pc_child_title: "12 岁以下儿童",
+    pc_child_2h: "2 小时：15 €，之后每小时 +7,50 €，最多 30 €",
+    pc_child_day: "全天（12h30–19h30）：30 €",
+    pc_smart_title: "智能拼豆板",
+    pc_smart_price: "每次使用 +3 €",
+    mini_adult: "：第 1 小时 8,90 € · 全天 35 €",
+    mini_child: "：2 小时 15 € · 全天 30 €",
+    mini_smart: " · 每次使用 +3 €",
+    footer_note: "材料全含，普通拼豆板免费使用。所有作品免费烫画，配件另计。",
     tab_hourly: "按小时",
     tab_day: "一整天",
     tab_family: "亲子",
@@ -576,7 +582,7 @@ const I18N = {
     fam_step3: "3. 手工类型",
     fam_chip: "拼豆",
     fam_price_title: "收费",
-    fam_price: "每个孩子 2 小时 15 €。超时每个孩子每小时 +7,50 €，每半小时 +3,75 €。家长陪同免费；家长也一起做的话，现场按成人 10 €/小时收费。",
+    fam_price: "12 岁以下每个孩子 2 小时 15 €，之后每小时 +7,50 €，最多 30 €。12 岁以上按成人价格。",
     client_placeholder: "客户名",
     fam_go: "支付预约金 →",
     fam_go_admin: "添加亲子预约",
@@ -690,16 +696,18 @@ const I18N = {
     hours_label: "Opening hours",
     hours_value: "Wednesday to Sunday · 12h30 – 19h30",
     prices_title: "PRICES",
-    price_day: "Day Pass: 35 €",
-    price_hour: "Hourly: 8,90 €",
-    price_hour_mini: " for the 1st hour, then 5 € / 30 min",
-    price_family: "Parent & child: 15 €",
-    price_family_mini: " per child (2 h)",
-    price_day_desc: "Fuse beads all day, with no limit on time or pegboards. All materials included.",
-    price_hour_desc: "1<sup>st</sup> hour 8,90 €, then 5 € / 30 min.",
-    price_family_card: "Parent & child session: 15 € per child",
-    price_family_desc: "2 hours of fuse beads. The accompanying parent comes free. Extra time: 7,50 € per hour per child.",
-    footer_note: "We fuse (iron) all your creations for free. Accessories are extra.",
+    pc_adult_title: "Adults and ages 12+",
+    pc_adult_hour: "Hourly: 8,90 € for the 1st hour, then 5 € / 30 min",
+    pc_adult_day: "Full day (12h30 – 19h30): 35 €",
+    pc_child_title: "Children under 12",
+    pc_child_2h: "2 hours: 15 €, then 7,50 € per extra hour, up to 30 €",
+    pc_child_day: "Full day (12h30 – 19h30): 30 €",
+    pc_smart_title: "Smart bead board",
+    pc_smart_price: "+3 € per use",
+    mini_adult: ": 8,90 € for the 1st hour · full day 35 €",
+    mini_child: ": 15 € for 2 h · full day 30 €",
+    mini_smart: " · +3 € per use",
+    footer_note: "All materials included, standard pegboards too. We iron all your creations for free. Accessories are extra.",
     tab_hourly: "Hourly",
     tab_day: "Full day",
     tab_family: "Parent & child",
@@ -712,7 +720,7 @@ const I18N = {
     fam_step3: "3. Activity",
     fam_chip: "Fuse beads",
     fam_price_title: "Price",
-    fam_price: "15 € per child for 2 h. Extra time: +7,50 € per hour per child, or +3,75 € per half hour. The parent comes along for free; if they'd like to make something too, it's the adult rate of 10 € / h, paid at the studio.",
+    fam_price: "15 € per child under 12 for 2 h, then 7,50 € per extra hour, up to 30 €. Ages 12+ pay the adult rate.",
     client_placeholder: "Client name",
     fam_go: "Pay the 8,90 € deposit →",
     fam_go_admin: "Add parent & child booking",
