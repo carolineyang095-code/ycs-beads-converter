@@ -156,6 +156,9 @@
   .footer-zh{color:#5a4f6a;font-size:11px;}
   .footer-note{margin-top:14px;text-align:center;font-size:11px;color:#7B6A9B;}
 
+  /* bandeau de réouverture (avant OPEN_FROM) */
+  .reopen-notice{display:none;background:#F5EFE6;border:1px solid #E8E3F0;border-radius:14px;padding:10px 12px;margin-bottom:1rem;font-size:13px;font-weight:600;color:#332847;text-align:center;line-height:1.5;}
+
   /* ===== Mode maintenance (vue client) ===== */
   .maint-card{display:none;background:#332847;color:#F5EFE6;border-radius:14px;padding:22px 18px;margin-bottom:1rem;text-align:center;}
   .maint-card .mt-ico{font-size:28px;margin-bottom:6px;}
@@ -169,6 +172,7 @@
   body.ycs-maint .date-bar,
   body.ycs-maint #statusMsg,
   body.ycs-maint #famNotice,
+  body.ycs-maint #reopenNotice,
   body.ycs-maint #closedBanner,
   body.ycs-maint #hourlyView,
   body.ycs-maint #dayView,
@@ -190,7 +194,7 @@
   // true  = les clients voient le message "en maintenance", la réservation est masquée
   // false = la réservation fonctionne normalement
   // (le mode admin ?admin voit toujours tout)
-  var YCS_MAINTENANCE = true;
+  var YCS_MAINTENANCE = false;
   if (YCS_MAINTENANCE && !new URLSearchParams(location.search).has('admin')) {
     document.body.classList.add('ycs-maint');
   }
@@ -224,6 +228,8 @@
     <a href="https://yayascreativestudio.com" target="_blank" rel="noopener">yayascreativestudio.com</a>
   </div>
 </div>
+
+<div class="reopen-notice" id="reopenNotice" data-i18n="reopen_notice">Réouverture le mercredi 16 décembre. Vous pouvez déjà réserver votre créneau.</div>
 
 <div class="studio-info">
   <div class="info-title" data-i18n="visit_title">NOUS RENDRE VISITE</div>
@@ -264,9 +270,6 @@
   <button id="tabDay" onclick="setBookMode('day')">
     <span class="em">☀️</span><span class="lb" data-i18n="tab_day">Journée</span>
   </button>
-  <button id="tabFamily" onclick="setBookMode('family')">
-    <span class="em" id="tabFamilyIcon"></span><span class="lb" data-i18n="tab_family">Parent-enfant</span>
-  </button>
 </div>
 
 <div class="date-bar">
@@ -277,7 +280,6 @@
 </div>
 
 <div class="status-msg" id="statusMsg"></div>
-<div class="fam-notice" id="famNotice"></div>
 
 <div id="closedBanner" style="display:none;background:#fbeef4;border:1px solid #f0d4e2;border-radius:12px;padding:14px 16px;margin-bottom:1rem;text-align:center;">
   <div style="font-size:14px;font-weight:700;color:#c47a9a;" data-i18n="closed_title">Atelier fermé</div>
@@ -299,37 +301,11 @@
   <div class="day-grid" id="dayGrid"></div>
 </div>
 
-<!-- Parent-enfant view -->
-<div id="familyView" style="display:none;">
-  <div class="card">
-    <h2 data-i18n="fam_h2">Atelier parent-enfant</h2>
-    <p class="fam-intro" data-i18n="fam_intro">1 adulte et 1, 2 ou 3 enfants, 2 heures de perles à repasser. Chaque personne a son propre poste, attribué automatiquement.</p>
-
-    <div class="fam-step" data-i18n="fam_step1">1. Combien d'enfants ?</div>
-    <div class="opt-grid" id="famKids"></div>
-
-    <div class="fam-step" data-i18n="fam_step2">2. Heure de début</div>
-    <div class="time-grid" id="famTimes"></div>
-    <div class="fam-hint" id="famHint"></div>
-
-    <div class="fam-step" data-i18n="fam_step3">3. Activité</div>
-    <span class="fam-chip"><svg viewBox="0 0 64 64" width="16" height="16" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="32" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="14" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/><circle cx="50" cy="32" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="14" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="32" cy="50" r="7" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="7" stroke="currentColor" stroke-width="4.5" fill="currentColor"/></svg><span data-i18n="fam_chip">Perles à repasser</span></span>
-
-    <div class="fam-step" data-i18n="fam_price_title">Tarif</div>
-    <div class="fam-price" data-i18n="fam_price">15 € par enfant de moins de 12 ans pour 2 h, puis 7,50 € par heure, dans la limite de 30 €. Les 12 ans et plus paient le tarif adulte.</div>
-
-    <div class="fam-total" id="famTotal" style="display:none;"></div>
-    <input type="text" id="famClient" placeholder="Nom du client" data-i18n-placeholder="client_placeholder" style="display:none;width:100%;margin-top:12px;padding:8px 10px;border:1px solid #E8E3F0;border-radius:8px;font-family:'Dosis',sans-serif;font-size:13px;color:#332847;background:#F5EFE6;">
-    <button class="abtn primary fam-go" id="famGo" onclick="famGo()" disabled>Payer l'acompte 8,90 € →</button>
-  </div>
-</div>
-
 <div class="legend">
   <span><i class="sw" style="background:#e1f5ee;border:1px solid #b6e3d5;"></i><span data-i18n="legend_free">Libre</span></span>
   <span><i class="sw" style="background:#f3f0f9;border:1px solid #ddd2e6;"></i><span data-i18n="legend_booked">Réservé</span></span>
   <span><i class="sw" style="background:#332847;"></i><span data-i18n="legend_live">En cours</span></span>
   <span><i class="sw" style="background:#fbeef4;border:1px solid #f0d4e2;"></i><span data-i18n="legend_pending">À confirmer</span></span>
-  <span id="legendFamily"></span>
 </div>
 
 <!-- ADMIN-ONLY: live status panel -->
@@ -540,7 +516,9 @@ const I18N = {
     st_use_release_family: "Réservation parent-enfant : utilisez « Libérer toute la famille »",
     st_saved: "Enregistré",
     st_released: "Créneau libéré",
-    st_past: "Impossible de réserver dans le passé"
+    st_past: "Impossible de réserver dans le passé",
+    st_not_open: "Les réservations commencent le mercredi 16 décembre.",
+    reopen_notice: "Réouverture le mercredi 16 décembre. Vous pouvez déjà réserver votre créneau."
   },
   zh: {
     page_title: "拼豆工作台预约 · Yaya's Creative Studio",
@@ -678,7 +656,9 @@ const I18N = {
     st_use_release_family: "亲子预约请整组释放",
     st_saved: "已保存",
     st_released: "已释放",
-    st_past: "不能预约过去的日期"
+    st_past: "不能预约过去的日期",
+    st_not_open: "12 月 16 日（周三）起开放预约。",
+    reopen_notice: "工作室 12 月 16 日（周三）重新开放，现在就可以预约。"
   },
   en: {
     page_title: "Studio booking · Yaya's Creative Studio",
@@ -816,7 +796,9 @@ const I18N = {
     st_use_release_family: "Parent & child booking: use “Release the whole family”",
     st_saved: "Saved",
     st_released: "Slot released",
-    st_past: "You can't book a date in the past"
+    st_past: "You can't book a date in the past",
+    st_not_open: "Bookings open on Wednesday 16 December.",
+    reopen_notice: "We reopen on Wednesday 16 December. You can already book your slot."
   }
 };
 const LANGS = ['fr','zh','en'];
@@ -898,11 +880,16 @@ let IS_ADMIN = false;
 let adminPw = null;
 if(WANTS_ADMIN && params.get('admin')){ history.replaceState(null,'',location.pathname+'?admin'); }
 
+// Premier jour de réservation pour les clients (le mode ?admin n'est pas limité).
+const OPEN_FROM = '2026-12-16';
+// Date la plus tôt qu'un client peut choisir : OPEN_FROM ou aujourd'hui, la plus tardive des deux.
+function minClientDate(){ const today = todayStr(); return today > OPEN_FROM ? today : OPEN_FROM; }
+
 let currentDate = todayStr();
 let reservations = [];
 let liveStatus = {};
 let pending = null;        // {poste, hour, type}
-let bookMode = 'hourly';   // 'hourly' | 'day' | 'family'
+let bookMode = 'hourly';   // 'hourly' | 'day'
 
 // ===== Parent-enfant =====
 // Une famille qui commence au créneau h occupe h et h+1 sur chacun de ses postes,
@@ -1100,7 +1087,6 @@ function setBookMode(m){
   bookMode=m;
   document.getElementById('tabHourly').classList.toggle('active',m==='hourly');
   document.getElementById('tabDay').classList.toggle('active',m==='day');
-  document.getElementById('tabFamily').classList.toggle('active',m==='family');
   render();
 }
 
@@ -1110,8 +1096,6 @@ function render(){
   document.getElementById('closedBanner').style.display = closed?'block':'none';
   document.getElementById('hourlyView').style.display = (!closed && bookMode==='hourly')?'block':'none';
   document.getElementById('dayView').style.display = (!closed && bookMode==='day')?'block':'none';
-  document.getElementById('familyView').style.display = (!closed && bookMode==='family')?'block':'none';
-  renderFamNotice(closed);
   if(closed){
     document.getElementById('summary').textContent='';
     if(IS_ADMIN){
@@ -1123,13 +1107,11 @@ function render(){
     }
     return;
   }
-  if(bookMode==='hourly') renderHourly(); else if(bookMode==='day') renderDay(); else renderFamily();
+  if(bookMode==='hourly') renderHourly(); else renderDay();
   const free = countFree();
   document.getElementById('summary').textContent = bookMode==='hourly'
     ? t('sum_hourly',{n:free})
-    : bookMode==='day'
-    ? t('sum_day',{n:POS.filter(p=>!dayResOn(p)).length})
-    : t('sum_family',{n:FAMILY_STARTS.filter(h=>familyStartOk(h,1)).length});
+    : t('sum_day',{n:POS.filter(p=>!dayResOn(p)).length});
   if(IS_ADMIN){
     document.getElementById('livePanel').style.display='block';
     document.getElementById('liveGrid').innerHTML = POS.map(p=>{
@@ -1449,6 +1431,7 @@ function shiftDay(n){
   const d=new Date(currentDate+'T12:00:00');d.setDate(d.getDate()+n);
   const next=d.toISOString().slice(0,10);
   if(!IS_ADMIN && next<todayStr()){ setStatus('st_past'); return; }
+  if(!IS_ADMIN && next<OPEN_FROM){ setStatus('st_not_open'); return; }
   currentDate=next;
   document.getElementById('datePick').value=currentDate;
   loadAll();
@@ -1457,6 +1440,11 @@ function onDateChange(){
   const picked=document.getElementById('datePick').value||todayStr();
   if(!IS_ADMIN && picked<todayStr()){
     setStatus('st_past');
+    document.getElementById('datePick').value=currentDate;
+    return;
+  }
+  if(!IS_ADMIN && picked<OPEN_FROM){
+    setStatus('st_not_open');
     document.getElementById('datePick').value=currentDate;
     return;
   }
@@ -1472,9 +1460,11 @@ function onDateChange(){
     document.getElementById('modeTag').textContent=t('mode_admin');
     document.getElementById('modeTag').classList.add('admin');
   }
-  if(!IS_ADMIN){ document.getElementById('datePick').min = todayStr(); }
-  document.getElementById('tabFamilyIcon').innerHTML = famIcon(18,'currentColor');
-  document.getElementById('legendFamily').innerHTML = famIcon(14) + `<span data-i18n="family">${t('family')}</span>`;
+  if(!IS_ADMIN){
+    document.getElementById('datePick').min = minClientDate();
+    if(currentDate < OPEN_FROM) currentDate = OPEN_FROM;
+    if(todayStr() < OPEN_FROM) document.getElementById('reopenNotice').style.display = 'block';
+  }
   document.getElementById('datePick').value=currentDate;
   loadAll();
 })();
