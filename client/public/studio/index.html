@@ -79,12 +79,13 @@ const API='https://rfhvvendmvfcfclsxjxb.supabase.co/functions/v1/studio-visites'
 const CLE='sb_publishable_5Oi8G_cclnJY-B6eBbhEbA__wayUDzk';
 const KINDS=['visite','test','aprem'], PRIX={visite:0,test:9.9,aprem:38};
 const DUREE={visite:30,test:120}, OUVRE=780, FERME=1140;       // minutes : 13h et 19h
+const LIMITE=1200;                                             // réservation jusqu'à la veille, 20h
 const DERNIERE={visite:1110,test:1020,aprem:1080};             // dernière arrivée possible
 const TAMPON=15, HORIZON=60, SUJETS=['perles','feutrage','les_deux'];
 const T={
 fr:{
   title:"Réserver ma visite · Yaya's Creative Studio",
-  rule:"Sur réservation, au moins 24 h à l'avance. Aucun paiement en ligne.",
+  rule:"Sur réservation, au plus tard la veille à 20 h. Aucun paiement en ligne.",
   load:"Chargement des disponibilités…",
   loadErr:"Impossible de charger les disponibilités. Rechargez la page ou appelez le 06 66 89 93 57.",
   sending:"Envoi…",
@@ -92,7 +93,7 @@ fr:{
   ok:"Un e-mail de confirmation vous attend, pensez à vérifier vos courriers indésirables.",
   okNoMail:"L'e-mail de confirmation n'a pas pu partir, mais votre réservation est bien enregistrée. Notez la date.",
   again:"Faire une autre réservation",
-  e:{complet:"Ce créneau vient d'être pris. Choisissez une autre heure.",ferme:"L'atelier est fermé ce jour-là. Choisissez un autre jour.",trop_tard:"Il faut réserver au moins 24 h à l'avance.",trop_de_reservations:"Vous avez déjà 2 réservations à venir avec cet e-mail.",invalide:"Vérifiez vos coordonnées puis réessayez.",net:"La réservation n'a pas pu être envoyée. Réessayez dans un instant."},
+  e:{complet:"Ce créneau vient d'être pris. Choisissez une autre heure.",ferme:"L'atelier est fermé ce jour-là. Choisissez un autre jour.",trop_tard:"Il faut réserver au plus tard la veille à 20 h.",trop_de_reservations:"Vous avez déjà 2 réservations à venir avec cet e-mail.",invalide:"Vérifiez vos coordonnées puis réessayez.",net:"La réservation n'a pas pu être envoyée. Réessayez dans un instant."},
   cT:"Annuler ma réservation",
   cQ:"Voulez-vous vraiment annuler votre visite ?",
   cGo:"Oui, annuler",
@@ -101,7 +102,7 @@ fr:{
   bookT:"Réserver ma visite",
   bookLead:"Choisissez une formule, puis un jour et votre heure d'arrivée.",
   sDate:"Quel jour ?",
-  rule24:"Du mercredi au dimanche. Réservation au moins 24 h à l'avance.",
+  rule24:"Du mercredi au dimanche. Réservation au plus tard la veille à 20 h.",
   sTime:"Heure d'arrivée prévue",
   choose:"Choisir une heure",
   dayFirst:"Choisissez d'abord un jour",
@@ -127,7 +128,7 @@ fr:{
 },
 zh:{
   title:"预约来访 · Yaya's Creative Studio",
-  rule:"仅限预约，请至少提前 24 小时。网上无需付款。",
+  rule:"仅限预约，请最晚在前一天 20:00 前预约。网上无需付款。",
   load:"正在加载可约时间…",
   loadErr:"无法加载可约时间。请刷新页面，或致电 06 66 89 93 57。",
   sending:"发送中…",
@@ -135,7 +136,7 @@ zh:{
   ok:"确认邮件已发送，没收到的话请看看垃圾邮件。",
   okNoMail:"确认邮件没有发送成功，但预约已保存，请记下日期。",
   again:"再约一次",
-  e:{complet:"这个时间刚被约走，请选择其他时间。",ferme:"这一天不开放，请选择其他日期。",trop_tard:"请至少提前 24 小时预约。",trop_de_reservations:"这个邮箱已有 2 个未来的预约。",invalide:"请检查联系方式后重试。",net:"预约没有发送成功，请稍后重试。"},
+  e:{complet:"这个时间刚被约走，请选择其他时间。",ferme:"这一天不开放，请选择其他日期。",trop_tard:"请最晚在前一天 20:00 前预约。",trop_de_reservations:"这个邮箱已有 2 个未来的预约。",invalide:"请检查联系方式后重试。",net:"预约没有发送成功，请稍后重试。"},
   cT:"取消预约",
   cQ:"确定要取消这次来访吗？",
   cGo:"确定取消",
@@ -144,7 +145,7 @@ zh:{
   bookT:"预约来访",
   bookLead:"先选方式，再选日期和预计到达时间。",
   sDate:"哪一天？",
-  rule24:"周三至周日开放，请至少提前 24 小时预约。",
+  rule24:"周三至周日开放，请最晚在前一天 20:00 前预约。",
   sTime:"预计到达时间",
   choose:"选择时间",
   dayFirst:"请先选择日期",
@@ -170,7 +171,7 @@ zh:{
 },
 en:{
   title:"Book my visit · Yaya's Creative Studio",
-  rule:"By booking only, at least 24 hours ahead. No online payment.",
+  rule:"By booking only, by 8 pm the day before. No online payment.",
   load:"Loading available times…",
   loadErr:"We couldn't load the available times. Reload the page or call 06 66 89 93 57.",
   sending:"Sending…",
@@ -178,7 +179,7 @@ en:{
   ok:"A confirmation email is on its way. Check your spam folder if you can't see it.",
   okNoMail:"The confirmation email couldn't be sent, but your booking is saved. Please note the date.",
   again:"Make another booking",
-  e:{complet:"This time has just been taken. Please choose another one.",ferme:"The studio is closed that day. Please choose another day.",trop_tard:"Please book at least 24 hours ahead.",trop_de_reservations:"You already have 2 upcoming bookings with this email.",invalide:"Check your details and try again.",net:"Your booking couldn't be sent. Please try again in a moment."},
+  e:{complet:"This time has just been taken. Please choose another one.",ferme:"The studio is closed that day. Please choose another day.",trop_tard:"Please book by 8 pm the day before.",trop_de_reservations:"You already have 2 upcoming bookings with this email.",invalide:"Check your details and try again.",net:"Your booking couldn't be sent. Please try again in a moment."},
   cT:"Cancel my booking",
   cQ:"Do you really want to cancel your visit?",
   cGo:"Yes, cancel",
@@ -187,7 +188,7 @@ en:{
   bookT:"Book my visit",
   bookLead:"Choose a visit, then a day and your arrival time.",
   sDate:"Which day?",
-  rule24:"Wednesday to Sunday. Please book at least 24 hours ahead.",
+  rule24:"Wednesday to Sunday. Please book by 8 pm the day before.",
   sTime:"Expected arrival time",
   choose:"Choose a time",
   dayFirst:"Choose a day first",
@@ -234,10 +235,10 @@ const hm=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
 const dl=j=>{const d=new Date(j+'T00:00:00Z'),t=T[L];return L=='zh'?`${t.mon[d.getUTCMonth()]}${d.getUTCDate()}日 ${t.days[d.getUTCDay()]}`:`${t.days[d.getUTCDay()]} ${d.getUTCDate()} ${t.mon[d.getUTCMonth()]}`};
 const money=v=>{const s=v.toFixed(2).replace('.00','');return L=='en'?'€'+s:s.replace('.',',')+' €'};
 const heures=k=>Array.from({length:(DERNIERE[k]-OUVRE)/15+1},(_,i)=>OUVRE+i*15);
-const tard=(j,m)=>{const p=paris(),d=plus(p.jour,1);return j<d||(j==d&&m<=p.min)};
+const tard=j=>{const p=paris(),d=plus(p.jour,1);return j<d||(j==d&&p.min>=LIMITE)};
 const plage=(k,m)=>k=='aprem'?[OUVRE,FERME]:[m,m+DUREE[k]];
 const pris=(k,j,m)=>{const[a,b]=plage(k,m);return dispo.occupe.some(o=>o.jour==j&&o.debut<b+TAMPON&&o.fin+TAMPON>a)};
-const libre=(k,j,m)=>!tard(j,m)&&!pris(k,j,m);
+const libre=(k,j,m)=>!tard(j)&&!pris(k,j,m);
 function jours(){const a=paris().jour,r=[];for(let i=1;i<=HORIZON&&r.length<15;i++){const j=plus(a,i),w=new Date(j+'T00:00:00Z').getUTCDay();if(w!=1&&w!=2&&!dispo.ferme.includes(j))r.push(j)}return r}
 
 // ===== affichage =====
@@ -258,7 +259,7 @@ function form(){
   const t=T[L],k=S.k,c=t.w[k];
   $('dates').innerHTML=jours().map(j=>chip('d',j,dl(j),!heures(k).some(m=>libre(k,j,m)))).join('');
   $('f-time').disabled=!S.d;
-  $('f-time').innerHTML=`<option value="">${S.d?t.choose:t.dayFirst}</option>`+(S.d?heures(k).filter(m=>!tard(S.d,m)).map(m=>{const x=pris(k,S.d,m);return`<option value="${m}" ${x?'disabled':''} ${S.t==m?'selected':''}>${hm(m)}${x?' · '+t.taken:''}</option>`}).join(''):'');
+  $('f-time').innerHTML=`<option value="">${S.d?t.choose:t.dayFirst}</option>`+(S.d?heures(k).filter(m=>!tard(S.d)).map(m=>{const x=pris(k,S.d,m);return`<option value="${m}" ${x?'disabled':''} ${S.t==m?'selected':''}>${hm(m)}${x?' · '+t.taken:''}</option>`}).join(''):'');
   $('timeHint').textContent=t.th[k](S.t&&hm(S.t),S.t&&DUREE[k]?hm(S.t+DUREE[k]):'');
   $('people').innerHTML=[1,2,3].map(n=>chip('n',n,n)).join('');
   $('free').hidden=k!='visite';$('topics').innerHTML=SUJETS.map((s,i)=>chip('o',s,t.topics[i])).join('');
