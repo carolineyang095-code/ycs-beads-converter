@@ -27,6 +27,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .pick button{text-align:left;padding:14px;border:2px solid var(--li);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:2px}
 .pick b{font-size:19px;font-weight:600;line-height:1.2}.pick .p{font-size:26px;font-weight:700}.pick small{font-size:15px;color:var(--mid)}
 .pick [aria-pressed=true]{border-color:var(--ink);background:var(--li)}
+.pick em{font-style:normal;color:var(--acc);font-weight:600;font-size:16px;line-height:1.3}.pick [aria-pressed=true] em{color:var(--mid)}.pick button>span{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.det{display:grid;gap:7px;margin-top:10px;padding-top:12px;border-top:1px solid #d3cbe1;font-size:16px;line-height:1.35}.det span{position:relative;padding-left:17px}.det span::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+#steps{margin-top:22px;padding:18px 20px 20px;border-left:4px solid var(--acc);border-radius:0 14px 14px 0;background:#f6f3fa}#steps .st{margin-top:0}
+#steps ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font-size:16px;line-height:1.4}#steps b{display:block;font-size:18px;font-weight:600}
 .st{margin:28px 0 10px;font-size:21px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:48px;padding:6px 15px;border-radius:10px;border:1.5px solid #9fd8ca;background:#e9f7f3;font-weight:600}
 .chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.chips :disabled{background:#f4f2f7;border-color:var(--li);color:#857b93;text-decoration:line-through;cursor:not-allowed}
@@ -34,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sum{margin-top:30px;background:var(--cream);border-radius:16px;padding:20px;display:grid;gap:12px}.sum strong{font-size:22px;font-weight:600;line-height:1.3}.sum .btn{justify-self:start}.sum .btn:disabled{background:var(--li);color:#6f6580;cursor:not-allowed}.sum .ok{background:#e9f7f3;border-radius:10px;padding:12px 14px}
 #f-time{font:inherit;font-weight:600;min-height:48px;min-width:min(100%,260px);padding:8px 12px;border:1.5px solid #b8a8d4;border-radius:10px;background:#fff;color:var(--ink)}
 .hint{color:var(--mid);font-size:16px;margin-top:8px}
-@media(max-width:640px){.pick{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+@media(max-width:640px){.pick{grid-template-columns:1fr}.pick:has([aria-pressed=true]) [aria-pressed=false] .det{display:none}#steps ol{grid-template-columns:1fr;gap:12px}.fields{grid-template-columns:1fr}}
 
 header{border-bottom:1px solid var(--li)}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;max-width:860px}header a{color:var(--ink);font-weight:700;text-decoration:none;font-size:19px}header img{display:block;height:56px;width:auto}
 .seg{display:inline-flex;border:1px solid var(--acc);border-radius:10px;overflow:hidden;background:#fff}.seg button{border:0;background:none;min-height:44px;padding:0 13px;font-weight:600;white-space:nowrap}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -55,6 +59,7 @@ header{border-bottom:1px solid var(--li)}header .w{display:flex;align-items:cent
 <div id="book">
 <h1 data-t="bookT"></h1><p class="hint" data-t="bookLead"></p><p class="rule st" data-t="rule"></p>
 <div class="pick" id="pick"></div>
+<section id="steps" hidden><h2 class="st" data-t="stepsT"></h2><ol id="stepsL"></ol></section>
 <p class="hint" id="state" role="status"></p>
 <form id="rest" hidden novalidate>
 <h2 class="st" data-t="sDate"></h2><div class="chips" id="dates"></div><p class="hint" data-t="rule24"></p>
@@ -124,6 +129,12 @@ fr:{
   ppl:n=>n+(n>1?" personnes":" personne"),
   arr:h=>"arrivée vers "+h,
   th:{visite:()=>"Venez quand vous voulez entre 13 h et 18 h 30.",test:(a,b)=>a?`Votre séance : de ${a} à ${b}.`:"Arrivez quand vous voulez entre 13 h et 17 h. La séance dure 2 heures.",aprem:()=>"L'atelier est à vous dès 13 h. Vous pouvez arriver plus tard, la séance se termine à 19 h."},
+  // détails des trois visites · 三种来访的详细介绍
+  q:{visite:{f:"Je veux voir avant d'acheter",l:["Voir les produits et les couleurs en vrai", "Poser toutes vos questions", "Acheter sur place si vous le souhaitez", "Sans essai du matériel"]},
+     test:{f:"Je veux essayer avant d'acheter",l:["Essayer nos perles et tous nos outils", "Réaliser une petite création, jusqu'à 52 × 52 picots", "Repassage sur place, vous repartez avec", "Conseils personnalisés, un seul groupe à la fois"]},
+     aprem:{f:"Je veux créer librement",l:["Venez seul ou à 2 ou 3, l'atelier est réservé à votre groupe", "6 heures de création libre", "Perles et outils de l'atelier à volonté", "76 € à deux, 114 € à trois"]}},
+  stepsT:"Comment se passe la séance test ?",
+  steps:[["Découvrir", "Yaya vous présente les perles, les couleurs et les outils."], ["Essayer", "Vous testez les plaques, les pinces, les stylos et les plateaux."], ["Créer", "Vous composez un petit modèle, jusqu'à 52 × 52 picots."], ["Repasser", "Votre création est repassée sur place, avec les bons gestes à retenir."]],
   w:{visite:{n:"Visite conseil",p:"Gratuit",u:"environ 30 min",c:"Perles et laine"},test:{n:"Séance test",p:"9,90 €",u:"par personne · 2 h · à régler sur place",c:"Perles à repasser"},aprem:{n:"Après-midi création",p:"38 €",u:"par personne · de 13 h à 19 h · à régler sur place",c:"Perles à repasser"}}
 },
 zh:{
@@ -167,6 +178,12 @@ zh:{
   ppl:n=>n+" 位",
   arr:h=>"约 "+h+" 到达",
   th:{visite:()=>"13h 至 18h30 之间，随时可以来。",test:(a,b)=>a?`您的测试时间：${a} 至 ${b}。`:"13h 至 17h 之间任选时间到达，测试时长 2 小时。",aprem:()=>"工作室从 13h 起为您保留。可以晚点到，19h 结束。"},
+  // détails des trois visites · 三种来访的详细介绍
+  q:{visite:{f:"想先看看再买",l:["现场看产品和颜色", "想问什么都可以问", "喜欢可以当场购买", "不含动手试用"]},
+     test:{f:"想先试试再买",l:["试用我们的拼豆和所有工具", "做一个 52 × 52 钉以内的小作品", "现场熨烫，当天带走", "介绍产品和熨烫技巧，一次只接待一组"]},
+     aprem:{f:"想自由创作",l:["1 至 3 人，整个工作室只接待你们", "6 小时自由创作", "工作室的拼豆和工具随意使用", "2 位 76 €，3 位 114 €"]}},
+  stepsT:"产品测试怎么进行？",
+  steps:[["了解", "Yaya 介绍拼豆、颜色和工具。"], ["试用", "试用拼豆板、镊子、豆针笔和豆铲。"], ["创作", "拼一个小作品，最大 52 × 52 钉。"], ["熨烫", "作品现场熨烫，顺便学会熨烫技巧。"]],
   w:{visite:{n:"看产品咨询",p:"免费",u:"约 30 分钟",c:"拼豆和羊毛毡"},test:{n:"产品测试",p:"9,90 €",u:"每人 · 2 小时 · 到店付款",c:"拼豆"},aprem:{n:"自由创作下午",p:"38 €",u:"每人 · 13h 至 19h · 到店付款",c:"拼豆"}}
 },
 en:{
@@ -210,6 +227,12 @@ en:{
   ppl:n=>n+(n>1?" people":" person"),
   arr:h=>"arriving around "+h,
   th:{visite:()=>"Come any time between 1 pm and 6.30 pm.",test:(a,b)=>a?`Your session: ${a} to ${b}.`:"Arrive any time between 1 pm and 5 pm. The session lasts 2 hours.",aprem:()=>"The studio is yours from 1 pm. You can arrive later, the session ends at 7 pm."},
+  // détails des trois visites · 三种来访的详细介绍
+  q:{visite:{f:"I want to see before I buy",l:["See the products and colours for real", "Ask all your questions", "Buy on the spot if you like", "No hands-on trial"]},
+     test:{f:"I want to try before I buy",l:["Try our beads and all our tools", "Make a small piece, up to 52 × 52 pegs", "Ironed on site, yours to take home", "Personal advice, one group at a time"]},
+     aprem:{f:"I want to create freely",l:["Come alone or as 2 or 3, the studio is reserved for your group", "6 hours of free making", "Studio beads and tools, as much as you like", "€76 for two, €114 for three"]}},
+  stepsT:"What happens in a test session?",
+  steps:[["Discover", "Yaya shows you the beads, colours and tools."], ["Try", "Test the pegboards, tweezers, bead pens and trays."], ["Make", "Put together a small pattern, up to 52 × 52 pegs."], ["Iron", "Your piece is ironed on site, and you learn how it's done."]],
   w:{visite:{n:"Advice visit",p:"Free",u:"about 30 min",c:"Beads and wool"},test:{n:"Test session",p:"€9.90",u:"per person · 2 hours · pay at the studio",c:"Fuse beads"},aprem:{n:"Creative afternoon",p:"€38",u:"per person · 1 pm to 7 pm · pay at the studio",c:"Fuse beads"}}
 }
 };
@@ -248,7 +271,8 @@ function draw(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
   $('info').innerHTML=t.info.map(i=>`<div><dt>${esc(i[0])}</dt><dd>${esc(i[1])}</dd></div>`).join('');
-  $('pick').innerHTML=KINDS.map(k=>{const c=t.w[k];return`<button type="button" data-k="${k}" aria-pressed="${S.k==k}"><b>${c.n}</b><span class="p">${c.p}</span><small>${c.u}</small><small>${c.c}</small></button>`}).join('');
+  $('pick').innerHTML=KINDS.map(k=>{const c=t.w[k];const d=t.q[k];return`<button type="button" data-k="${k}" aria-pressed="${S.k==k}" aria-labelledby="n-${k}" aria-describedby="d-${k}"><b id="n-${k}">${c.n}</b><em>${d.f}</em><span id="d-${k}"><span class="p">${c.p}</span><small>${c.u}</small><small>${c.c}</small><span class="det">${d.l.map(x=>`<span>${x}</span>`).join('')}</span></span></button>`}).join('');
+  $('steps').hidden=S.k!='test'||!$('done').hidden;$('stepsL').innerHTML=t.steps.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
   $('state').textContent=!S.k||Array.isArray(dispo?.occupe)?'':dispo===false?t.loadErr:t.load;
   $('rest').hidden=!S.k||!dispo||!$('done').hidden;
   if(S.k&&dispo)form();
