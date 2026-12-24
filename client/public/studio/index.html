@@ -83,9 +83,9 @@ header{border-bottom:1px solid var(--li)}header .w{display:flex;align-items:cent
 const API='https://rfhvvendmvfcfclsxjxb.supabase.co/functions/v1/studio-visites';
 const CLE='sb_publishable_5Oi8G_cclnJY-B6eBbhEbA__wayUDzk';
 const KINDS=['visite','test','aprem'], PRIX={visite:0,test:9.9,aprem:38};
-const DUREE={visite:30,test:120}, OUVRE=780, FERME=1140;       // minutes : 13h et 19h
+const DUREE={visite:30,test:120}, OUVRE=750, FERME=1170;       // minutes : 12h30 et 19h30
 const LIMITE=1200;                                             // réservation jusqu'à la veille, 20h
-const DERNIERE={visite:1110,test:1020,aprem:1080};             // dernière arrivée possible
+const DERNIERE={visite:1140,test:1050,aprem:1110};             // dernière arrivée possible
 const TAMPON=15, HORIZON=60, SUJETS=['perles','feutrage','les_deux'];
 const T={
 fr:{
@@ -123,19 +123,19 @@ fr:{
   todo:"Complétez votre choix",
   onsite:"à régler sur place, le jour de votre visite",
   infoT:"Infos pratiques",
-  info:[["Adresse","10 rue Francisco Ferrer, 93170 Bagnolet"],["Métro","Gallieni (ligne 3), 10 min à pied"],["Jours de visite","Du mercredi au dimanche, à partir de 13 h, sur réservation"],["En arrivant","Sonnez. Sans réponse, appelez le numéro indiqué dans votre e-mail de confirmation."]],
+  info:[["Adresse","10 rue Francisco Ferrer, 93170 Bagnolet"],["Métro","Gallieni (ligne 3), 10 min à pied"],["Jours de visite","Du mercredi au dimanche, à partir de 12 h 30, sur réservation"],["En arrivant","Sonnez. Sans réponse, appelez le numéro indiqué dans votre e-mail de confirmation."]],
   days:["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],
   mon:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
   ppl:n=>n+(n>1?" personnes":" personne"),
   arr:h=>"arrivée vers "+h,
-  th:{visite:()=>"Venez quand vous voulez entre 13 h et 18 h 30.",test:(a,b)=>a?`Votre séance : de ${a} à ${b}.`:"Arrivez quand vous voulez entre 13 h et 17 h. La séance dure 2 heures.",aprem:()=>"L'atelier est à vous dès 13 h. Vous pouvez arriver plus tard, la séance se termine à 19 h."},
+  th:{visite:()=>"Venez quand vous voulez entre 12 h 30 et 19 h.",test:(a,b)=>a?`Votre séance : de ${a} à ${b}.`:"Arrivez quand vous voulez entre 12 h 30 et 17 h 30. La séance dure 2 heures.",aprem:()=>"L'atelier est à vous dès 12 h 30. Vous pouvez arriver plus tard, la séance se termine à 19 h 30."},
   // détails des trois visites · 三种来访的详细介绍
   q:{visite:{f:"Je veux voir avant d'acheter",l:["Voir les produits et les couleurs en vrai", "Poser toutes vos questions", "Acheter sur place si vous le souhaitez", "Sans essai du matériel"]},
      test:{f:"Je veux essayer avant d'acheter",l:["Essayer nos perles et tous nos outils", "Réaliser une petite création, jusqu'à 52 × 52 picots", "Repassage sur place, vous repartez avec", "Conseils personnalisés, un seul groupe à la fois"]},
-     aprem:{f:"Je veux créer librement",l:["Venez seul ou à 2 ou 3, l'atelier est réservé à votre groupe", "6 heures de création libre", "Perles et outils de l'atelier à volonté", "76 € à deux, 114 € à trois"]}},
+     aprem:{f:"Je veux créer librement",l:["Venez seul ou à 2 ou 3, l'atelier est réservé à votre groupe", "7 heures de création libre", "Perles et outils de l'atelier à volonté", "76 € à deux, 114 € à trois"]}},
   stepsT:"Comment se passe la séance test ?",
   steps:[["Découvrir", "Yaya vous présente les perles, les couleurs et les outils."], ["Essayer", "Vous testez les plaques, les pinces, les stylos et les plateaux."], ["Créer", "Vous composez un petit modèle, jusqu'à 52 × 52 picots."], ["Repasser", "Votre création est repassée sur place, avec les bons gestes à retenir."]],
-  w:{visite:{n:"Visite conseil",p:"Gratuit",u:"environ 30 min",c:"Perles et laine"},test:{n:"Séance test",p:"9,90 €",u:"par personne · 2 h · à régler sur place",c:"Perles à repasser"},aprem:{n:"Après-midi création",p:"38 €",u:"par personne · de 13 h à 19 h · à régler sur place",c:"Perles à repasser"}}
+  w:{visite:{n:"Visite conseil",p:"Gratuit",u:"environ 30 min",c:"Perles et laine"},test:{n:"Séance test",p:"9,90 €",u:"par personne · 2 h · à régler sur place",c:"Perles à repasser"},aprem:{n:"Après-midi création",p:"38 €",u:"par personne · de 12 h 30 à 19 h 30 · à régler sur place",c:"Perles à repasser"}}
 },
 zh:{
   title:"预约来访 · Yaya's Creative Studio",
@@ -172,19 +172,19 @@ zh:{
   todo:"请完成选择",
   onsite:"来访当天到店支付",
   infoT:"实用信息",
-  info:[["地址","10 rue Francisco Ferrer, 93170 Bagnolet"],["地铁","Gallieni（3 号线），步行 10 分钟"],["来访时间","周三至周日，13h 起，需预约"],["到达时","请按门铃。如无人应答，请拨打确认邮件里的电话。"]],
+  info:[["地址","10 rue Francisco Ferrer, 93170 Bagnolet"],["地铁","Gallieni（3 号线），步行 10 分钟"],["来访时间","周三至周日，12h30 起，需预约"],["到达时","请按门铃。如无人应答，请拨打确认邮件里的电话。"]],
   days:["周日","周一","周二","周三","周四","周五","周六"],
   mon:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
   ppl:n=>n+" 位",
   arr:h=>"约 "+h+" 到达",
-  th:{visite:()=>"13h 至 18h30 之间，随时可以来。",test:(a,b)=>a?`您的测试时间：${a} 至 ${b}。`:"13h 至 17h 之间任选时间到达，测试时长 2 小时。",aprem:()=>"工作室从 13h 起为您保留。可以晚点到，19h 结束。"},
+  th:{visite:()=>"12h30 至 19h 之间，随时可以来。",test:(a,b)=>a?`您的测试时间：${a} 至 ${b}。`:"12h30 至 17h30 之间任选时间到达，测试时长 2 小时。",aprem:()=>"工作室从 12h30 起为您保留。可以晚点到，19h30 结束。"},
   // détails des trois visites · 三种来访的详细介绍
   q:{visite:{f:"想先看看再买",l:["现场看产品和颜色", "想问什么都可以问", "喜欢可以当场购买", "不含动手试用"]},
      test:{f:"想先试试再买",l:["试用我们的拼豆和所有工具", "做一个 52 × 52 钉以内的小作品", "现场熨烫，当天带走", "介绍产品和熨烫技巧，一次只接待一组"]},
-     aprem:{f:"想自由创作",l:["1 至 3 人，整个工作室只接待你们", "6 小时自由创作", "工作室的拼豆和工具随意使用", "2 位 76 €，3 位 114 €"]}},
+     aprem:{f:"想自由创作",l:["1 至 3 人，整个工作室只接待你们", "7 小时自由创作", "工作室的拼豆和工具随意使用", "2 位 76 €，3 位 114 €"]}},
   stepsT:"产品测试怎么进行？",
   steps:[["了解", "Yaya 介绍拼豆、颜色和工具。"], ["试用", "试用拼豆板、镊子、豆针笔和豆铲。"], ["创作", "拼一个小作品，最大 52 × 52 钉。"], ["熨烫", "作品现场熨烫，顺便学会熨烫技巧。"]],
-  w:{visite:{n:"看产品咨询",p:"免费",u:"约 30 分钟",c:"拼豆和羊毛毡"},test:{n:"产品测试",p:"9,90 €",u:"每人 · 2 小时 · 到店付款",c:"拼豆"},aprem:{n:"自由创作下午",p:"38 €",u:"每人 · 13h 至 19h · 到店付款",c:"拼豆"}}
+  w:{visite:{n:"看产品咨询",p:"免费",u:"约 30 分钟",c:"拼豆和羊毛毡"},test:{n:"产品测试",p:"9,90 €",u:"每人 · 2 小时 · 到店付款",c:"拼豆"},aprem:{n:"自由创作下午",p:"38 €",u:"每人 · 12h30 至 19h30 · 到店付款",c:"拼豆"}}
 },
 en:{
   title:"Book my visit · Yaya's Creative Studio",
@@ -221,19 +221,19 @@ en:{
   todo:"Complete your choices",
   onsite:"to pay at the studio, on the day",
   infoT:"Practical details",
-  info:[["Address","10 rue Francisco Ferrer, 93170 Bagnolet"],["Metro","Gallieni (line 3), 10-minute walk"],["Visiting days","Wednesday to Sunday, from 1 pm, by booking"],["On arrival","Ring the bell. If there's no answer, call the number in your confirmation email."]],
+  info:[["Address","10 rue Francisco Ferrer, 93170 Bagnolet"],["Metro","Gallieni (line 3), 10-minute walk"],["Visiting days","Wednesday to Sunday, from 12.30 pm, by booking"],["On arrival","Ring the bell. If there's no answer, call the number in your confirmation email."]],
   days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
   mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
   ppl:n=>n+(n>1?" people":" person"),
   arr:h=>"arriving around "+h,
-  th:{visite:()=>"Come any time between 1 pm and 6.30 pm.",test:(a,b)=>a?`Your session: ${a} to ${b}.`:"Arrive any time between 1 pm and 5 pm. The session lasts 2 hours.",aprem:()=>"The studio is yours from 1 pm. You can arrive later, the session ends at 7 pm."},
+  th:{visite:()=>"Come any time between 12.30 pm and 7 pm.",test:(a,b)=>a?`Your session: ${a} to ${b}.`:"Arrive any time between 12.30 pm and 5.30 pm. The session lasts 2 hours.",aprem:()=>"The studio is yours from 12.30 pm. You can arrive later, the session ends at 7.30 pm."},
   // détails des trois visites · 三种来访的详细介绍
   q:{visite:{f:"I want to see before I buy",l:["See the products and colours for real", "Ask all your questions", "Buy on the spot if you like", "No hands-on trial"]},
      test:{f:"I want to try before I buy",l:["Try our beads and all our tools", "Make a small piece, up to 52 × 52 pegs", "Ironed on site, yours to take home", "Personal advice, one group at a time"]},
-     aprem:{f:"I want to create freely",l:["Come alone or as 2 or 3, the studio is reserved for your group", "6 hours of free making", "Studio beads and tools, as much as you like", "€76 for two, €114 for three"]}},
+     aprem:{f:"I want to create freely",l:["Come alone or as 2 or 3, the studio is reserved for your group", "7 hours of free making", "Studio beads and tools, as much as you like", "€76 for two, €114 for three"]}},
   stepsT:"What happens in a test session?",
   steps:[["Discover", "Yaya shows you the beads, colours and tools."], ["Try", "Test the pegboards, tweezers, bead pens and trays."], ["Make", "Put together a small pattern, up to 52 × 52 pegs."], ["Iron", "Your piece is ironed on site, and you learn how it's done."]],
-  w:{visite:{n:"Advice visit",p:"Free",u:"about 30 min",c:"Beads and wool"},test:{n:"Test session",p:"€9.90",u:"per person · 2 hours · pay at the studio",c:"Fuse beads"},aprem:{n:"Creative afternoon",p:"€38",u:"per person · 1 pm to 7 pm · pay at the studio",c:"Fuse beads"}}
+  w:{visite:{n:"Advice visit",p:"Free",u:"about 30 min",c:"Beads and wool"},test:{n:"Test session",p:"€9.90",u:"per person · 2 hours · pay at the studio",c:"Fuse beads"},aprem:{n:"Creative afternoon",p:"€38",u:"per person · 12.30 pm to 7.30 pm · pay at the studio",c:"Fuse beads"}}
 }
 };
 
@@ -343,7 +343,7 @@ async function liste(){
   const z=T.zh,nom=v=>z.w[v.formule].n,old=L;L='zh';
   $('admin').innerHTML='<h2>来访预约</h2>'+(r.visites.map(v=>`<article><div><strong>${dl(v.jour)} ${hm(v.arrivee)} · ${nom(v)} · ${v.personnes} 位</strong><br>${esc(v.nom)} · ${esc(v.telephone)} · ${esc(v.email)}<br>到店收 ${money(PRIX[v.formule]*v.personnes)}${v.sujet?' · 想看 '+z.topics[SUJETS.indexOf(v.sujet)]:''}</div><button type="button" class="btn alt" data-ax="${v.id}">取消预约</button></article>`).join('')||'<p class="hint">目前没有预约。</p>')
   +`<h3 class="st">关闭某一天</h3><form class="row" id="aClose"><input type="date" id="aDay" aria-label="日期" required><button class="btn">关闭这一天</button></form><div class="row">${r.fermetures.map(f=>`<button type="button" class="btn alt" data-ao="${f.jour}">${dl(f.jour)} 已关闭，点击重新开放</button>`).join('')}</div>
-  <h3 class="st">手动添加（电话预约）</h3><form class="row" id="aAdd"><select id="aK" class="btn alt" aria-label="来访方式">${KINDS.map(k=>`<option value="${k}">${z.w[k].n}</option>`).join('')}</select><input type="date" id="aJ" aria-label="日期" required><input type="time" id="aT" aria-label="到达时间" min="13:00" max="18:30" step="900" value="13:00" required><input type="number" id="aN" aria-label="人数" min="1" max="3" value="1" required><input id="aNom" placeholder="姓名" aria-label="姓名" required><input id="aTel" placeholder="电话" aria-label="电话"><button class="btn">添加</button></form>
+  <h3 class="st">手动添加（电话预约）</h3><form class="row" id="aAdd"><select id="aK" class="btn alt" aria-label="来访方式">${KINDS.map(k=>`<option value="${k}">${z.w[k].n}</option>`).join('')}</select><input type="date" id="aJ" aria-label="日期" required><input type="time" id="aT" aria-label="到达时间" min="12:30" max="19:00" step="900" value="12:30" required><input type="number" id="aN" aria-label="人数" min="1" max="3" value="1" required><input id="aNom" placeholder="姓名" aria-label="姓名" required><input id="aTel" placeholder="电话" aria-label="电话"><button class="btn">添加</button></form>
   <p class="err" id="aMsg" role="status"></p><p class="row"><a href="cartes.html">印章卡</a><a href="ancien.html?admin">旧预约表（历史记录）</a></p>`;
   L=old;
   const dire=m=>$('aMsg').textContent=m, faire=async(a,d)=>{try{const x=await api(a,d,pw);if(x.statut=='ok'){await liste();charger()}else dire(z.e[x.statut]||'没有成功')}catch(e){dire('没有成功，请重试')}};
